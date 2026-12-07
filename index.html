@@ -32,6 +32,9 @@
   header h1 { font-size: 17px; margin: 0; }
   header .spacer { flex: 1; }
   header .total { color: var(--sub); font-size: 13px; }
+  header .spent { font-size: 13px; padding: 4px 10px; }
+  header .spent.high { border-color: var(--warn); color: var(--warn); }
+  header .spent.over { border-color: var(--err); color: var(--err); }
   button {
     font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
     background: var(--panel); color: var(--ink); padding: 6px 12px;
@@ -97,7 +100,47 @@
   .result { border: 1px solid var(--ok); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
   .result a, dialog a { color: var(--accent); }
 
+  /* ---- API に直接投げる画面 ---- */
+  #direct { flex: 1; overflow-y: auto; min-height: 0; }
+  .d-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 1; }
+  .d-top .spacer { flex: 1; }
+  .d-top .total { color: var(--sub); font-size: 13px; }
+  .d-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .d-body { max-width: 1100px; margin: 0 auto; padding: 12px 16px 40px; display: flex; flex-direction: column; gap: 8px; }
+  .d-body label { font-size: 13px; color: var(--sub); }
+  .d-lead { margin: 4px 0 0; }
+  .d-learn { font-size: 13px; color: var(--sub); border-left: 3px solid var(--accent); padding-left: 8px; }
+  #dRules textarea { min-height: 64px; }
+  .d-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .d-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .d-card { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 8px 12px; min-width: 0; }
+  .d-card h4 { margin: 0 0 4px; font-size: 14px; word-break: break-word; }
+  .d-card .rule { font-size: 12px; color: var(--sub); margin-bottom: 4px; white-space: pre-wrap; }
+  .d-text { white-space: pre-wrap; word-break: break-word; }
+  .d-card .cost { display: block; margin-top: 6px; font-size: 13px; color: var(--sub); }
+  .d-card details { margin-top: 6px; font-size: 13px; }
+  .d-card.err { border-color: var(--err); }
+  .d-card.err .d-text { color: var(--err); }
+  .d-json { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .d-json > div { min-width: 0; }
+  .d-json h5 { margin: 0 0 2px; font-size: 12px; color: var(--sub); }
+  .d-json pre { margin: 0; font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; overflow: auto; max-height: 360px; white-space: pre-wrap; word-break: break-all; }
+  .d-sec { font-weight: 700; margin-top: 10px; }
+  .d-outs > div { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  #dModel { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; }
+  .d-models { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+  .d-models .note { flex-basis: 100%; }
+  .d-models label.check { color: var(--ink); font-size: 14px; }
+  .d-models input { margin-right: 4px; }
+  .d-files { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .d-file { border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; }
+  .d-file .row { font-size: 13px; color: var(--sub); }
+  .d-file iframe { width: 100%; height: 260px; border: 1px solid var(--line); border-radius: 6px; background: #fff; margin-top: 6px; }
+  dialog input[type="checkbox"] { width: auto; margin-right: 6px; }
+  dialog label.check { color: var(--ink); font-size: 14px; font-weight: 600; }
+
   @media (max-width: 760px) {
+    .d-two, .d-three, .d-json { grid-template-columns: 1fr; }
     header { flex-wrap: wrap; gap: 6px 8px; }
     header h1 { flex-basis: 100%; }
     header .spacer { display: none; }
@@ -112,13 +155,15 @@
   <h1>室長の工房</h1>
   <span class="spacer"></span>
   <span class="total" id="total">この会話の料金 0円</span>
+  <button class="spent" id="btnSpent" title="これまでに使った合計（工房の目安）">これまでの合計 0円</button>
+  <button id="btnMode" title="アプリを作る以外の使い方（下書き・要約・言い換え）を試す">API に直接投げる</button>
   <button id="btnHelp">はじめに</button>
   <button id="btnTut">チュートリアル</button>
   <button id="btnNew" title="会話を消して最初から">新しく始める</button>
   <button id="btnKey">Claude の合言葉</button>
 </header>
 
-<main>
+<main id="build">
   <section id="left">
     <div id="log">
       <p class="hint">作ってほしいアプリを日本語で頼んでください。Claude が HTML 1枚のアプリを作り、右の枠でその場で動きます。返事ごとに、かかった料金を円で出します。</p>
@@ -158,6 +203,78 @@
   </section>
 </main>
 
+<section id="direct" hidden>
+  <div class="d-top">
+    <button class="d-tab" data-stage="1">1 そのまま投げる</button>
+    <button class="d-tab" data-stage="2">2 決まりを変えて比べる</button>
+    <button class="d-tab" data-stage="3">3 分けて投げる</button>
+    <button class="d-tab" data-stage="4">4 別の目で確かめる</button>
+    <button class="d-tab" data-stage="5">5 モデルを変えて比べる</button>
+    <span class="spacer"></span>
+    <span class="total" id="dTotal">この画面の料金 0円</span>
+  </div>
+  <div class="d-body">
+    <p class="d-lead" id="dLead"></p>
+    <div class="d-learn" id="dLearn"></div>
+    <div class="row" id="dModelRow">
+      <label for="dModel">モデル</label>
+      <select id="dModel"></select>
+      <span class="note">変えると、答え・速さ・料金が変わります（料金はモデルごとの表で計算）。</span>
+    </div>
+    <div id="dModels" class="d-models" hidden>
+      <div class="note">比べるモデルに印を付けてください（2つ以上）。</div>
+    </div>
+    <label for="dPrompt">頼みの文</label>
+    <textarea id="dPrompt"></textarea>
+    <div id="dRules" hidden>
+      <div class="d-two">
+        <div><label for="dRuleA">決まり A（system）</label><textarea id="dRuleA"></textarea></div>
+        <div><label for="dRuleB">決まり B（system）</label><textarea id="dRuleB"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:6px"><span class="note">決まりは自分で書き換えられます（この PC に残ります）。</span><span class="spacer"></span><button id="dRulesReset">決まりを見本に戻す</button></div>
+    </div>
+    <div class="row">
+      <span id="dStatus" class="note"></span>
+      <span class="spacer"></span>
+      <button id="dExample">見本の文を入れる</button>
+      <button id="dRun" class="primary">投げる</button>
+    </div>
+    <div class="note">送る文は Anthropic（Claude の会社）に送られます。生徒の名前・成績は書かないでください。</div>
+    <div class="note">返事に SVG（図）があれば、その場で描きます。返事の中のコード（SVG・CSV・HTML など）と答え全体は「ファイルで保存」で保存できます（CSV は Excel で開けます）。</div>
+    <div class="d-outs" id="dOuts"></div>
+  </div>
+</section>
+
+<dialog id="spentDialog">
+  <h2>これまでに使った合計</h2>
+  <p id="spentBig" style="font-size:20px;font-weight:700;margin:4px 0"></p>
+  <p id="spentLimit"></p>
+  <p id="spentWarn" class="warnText" hidden></p>
+  <ul>
+    <li>アプリを作る画面と「API に直接投げる」画面（4段とも・1回で何回も呼ぶ分も）で使った分を足しています。「新しく始める」を押しても 0 に戻りません。</li>
+    <li><b>工房が計算した目安です</b>（料金の表と 1ドル＝155円 の固定の値から計算）。正確な額は、高橋さんが Console の使用量で見ます。</li>
+    <li>この PC のこのブラウザで使った分だけです。別の PC・別のブラウザで使った分は入りません。</li>
+    <li>上限（月 $50）に届くと Claude が止まり、「高橋さんに相談」と出ます。</li>
+  </ul>
+  <div class="row">
+    <span class="spacer"></span>
+    <button id="btnSpentClose" class="primary">閉じる</button>
+  </div>
+</dialog>
+
+<dialog id="dConfirm">
+  <h2>投げる前に</h2>
+  <p id="dcCalls"></p>
+  <p id="dcYen"></p>
+  <p>送る中身（頼みの文・決まり）は Anthropic（Claude の会社）に送られます。</p>
+  <label class="check"><input type="checkbox" id="dcCheck">生徒の名前・成績は入っていない</label>
+  <div class="row" style="margin-top:12px">
+    <span class="spacer"></span>
+    <button id="dcCancel">やめる</button>
+    <button id="dcGo" class="primary" disabled>投げる</button>
+  </div>
+</dialog>
+
 <dialog id="helpDialog">
   <h2>はじめに（工房の使い方）</h2>
   <p>工房は、日本語で頼むと Claude が小さなアプリ（HTML 1枚）を作り、右の枠でその場で動かす道具です。</p>
@@ -168,10 +285,12 @@
     <li><b>料金を見る</b><br>返事の下に「今回◯円」、上に「この会話の料金」が出ます。直してと続けて頼むほど、1回ごとの料金は上がります。長くなったら「新しく始める」。</li>
   </ol>
   <p>慣れるまでは、右上の「<b>チュートリアル</b>」を1から順に（4本・1本で1つだけ学ぶ）。4本目で、作ったアプリを GitHub に上げて公開します。</p>
+  <p>右上の「<b>API に直接投げる</b>」は、アプリを作る以外の使い方（文章の下書き・要約・言い換え・表の整理）を4段で試す画面です。押す前に、何回呼ぶかと料金の目安が出ます。</p>
   <p><b>守ること</b></p>
   <ul>
     <li>頼む文は Anthropic（Claude の会社）に送られます。<b>生徒の名前・成績は書かない</b>。</li>
     <li>合言葉は人に見せない・LINE やメールに貼らない。この PC を人に貸すときは、合言葉の画面の「この PC から消す」。</li>
+    <li>右上の「これまでの合計」は、このブラウザで使った分の目安です（上限 $50 の何%かも出ます）。正確な額は高橋さんが Console で見ます。</li>
     <li>Claude の出来は毎回少しずつ違います。違って当たり前です。</li>
   </ul>
   <p><b>困ったら</b>：赤い枠の「次に」を見る。「高橋さんに相談」と出たら、その文をそのまま高橋さんに伝えてください（使える金額の上限・合言葉の期限もこの形で知らせます）。</p>
@@ -313,15 +432,46 @@ function deleteKey() { try { localStorage.removeItem(KEY_STORE); } catch {} }
 
 function yen(usd) {
   const y = usd * YEN_PER_USD;
+  if (y === 0) return "0円";
   if (y < 1) return y.toFixed(2) + "円";
   if (y < 10) return y.toFixed(1) + "円";
   return Math.round(y).toLocaleString("ja-JP") + "円";
 }
 
-function costOf(u) {
+// ---- これまでの合計（会話をまたいで残す・このブラウザだけ） ----
+const LIMIT_USD = 50;                  // 室長用ワークスペースの月の上限（Console で付けた額）。変わったらここを直す。
+const SPENT_STORE = "koubou.spentUsd";
+let unsavedUsd = 0;                    // 保存できなかった分（この画面を開いている間だけ足す）
+let spentSaveFailed = false;
+function loadSpent() { try { return Number(localStorage.getItem(SPENT_STORE)) || 0; } catch { spentSaveFailed = true; return 0; } }
+function addSpent(usd) {
+  if (usd > 0) {
+    try { localStorage.setItem(SPENT_STORE, String(loadSpent() + usd)); }
+    catch { spentSaveFailed = true; unsavedUsd += usd; }
+  }
+  updateSpent();
+}
+function spentNow() { return loadSpent() + unsavedUsd; }
+function updateSpent() {
+  const usd = spentNow(), pct = usd / LIMIT_USD * 100;
+  const b = $("btnSpent");
+  b.textContent = "これまでの合計 約" + yen(usd) + "（上限の " + (pct < 1 ? pct.toFixed(1) : Math.round(pct)) + "%）" + (spentSaveFailed ? "⚠️" : "");
+  b.classList.toggle("high", pct >= 80 && pct < 100);
+  b.classList.toggle("over", pct >= 100);
+}
+function openSpent() {
+  const usd = spentNow(), pct = usd / LIMIT_USD * 100;
+  $("spentBig").textContent = "約 " + yen(usd) + "（$" + usd.toFixed(2) + "）";
+  $("spentLimit").textContent = "上限 $" + LIMIT_USD + "（約 " + yen(LIMIT_USD) + "）のうち 約 " + pct.toFixed(1) + "% を使いました。";
+  $("spentWarn").hidden = !spentSaveFailed;
+  $("spentWarn").textContent = "累計は保存できませんでした（このブラウザでは保存が使えません）。今出ている数は、この画面を開いてからの分を足したものです。";
+  $("spentDialog").showModal();
+}
+
+function costOf(u, P = PRICE) {
   const inT = u.input_tokens || 0, outT = u.output_tokens || 0;
   const cw = u.cache_creation_input_tokens || 0, cr = u.cache_read_input_tokens || 0;
-  const usd = (inT * PRICE.input + outT * PRICE.output + cw * PRICE.cacheWrite + cr * PRICE.cacheRead) / 1e6;
+  const usd = (inT * P.input + outT * P.output + cw * P.cacheWrite + cr * P.cacheRead) / 1e6;
   return { usd, inT, outT, cw, cr };
 }
 
@@ -385,15 +535,17 @@ function explanationOf(text) {
 }
 
 // ---- エラーを日本語に ----
-function explainHttpError(status, body) {
+// again＝やり直すボタンの名前（アプリを作る画面は「頼む」・直接投げる画面は「投げる」）
+function explainHttpError(status, body, again = "「頼む」") {
   const msg = (body && body.error && body.error.message) || "";
   if (status === 401) return ["Claude の合言葉が違うか、期限が切れています。", "右上の「Claude の合言葉」で貼り直す。直らなければ高橋さんに相談。"];
   if (status === 403) return ["この合言葉では使えない操作です。", "高橋さんに相談。"];
   if (status === 400 && /limit|上限|spend/i.test(msg)) return ["今月使える金額の上限に届きました。", "高橋さんに相談。"];
-  if (status === 400) return ["頼み方の形が受け付けられませんでした（" + msg.slice(0, 120) + "）。", "「新しく始める」を押してもう一度。続くなら高橋さんに相談。"];
-  if (status === 429) return ["短い間に頼みすぎました。", "1分ほど待ってからもう一度「頼む」。"];
-  if (status === 529 || status >= 500) return ["Claude 側が混んでいるか、調子が悪いようです。", "少し待ってからもう一度「頼む」。"];
-  return ["うまくいきませんでした（" + status + "）。", "もう一度「頼む」。続くなら高橋さんに相談。"];
+  if (status === 400) return ["頼み方の形が受け付けられませんでした（" + msg.slice(0, 120) + "）。",
+    (again === "「頼む」" ? "「新しく始める」を押してもう一度。" : "頼みの文を見直してもう一度" + again + "。") + "続くなら高橋さんに相談。"];
+  if (status === 429) return ["短い間に頼みすぎました。", "1分ほど待ってからもう一度" + again + "。"];
+  if (status === 529 || status >= 500) return ["Claude 側が混んでいるか、調子が悪いようです。", "少し待ってからもう一度" + again + "。"];
+  return ["うまくいきませんでした（" + status + "）。", "もう一度" + again + "。続くなら高橋さんに相談。"];
 }
 
 // ---- API を呼ぶ（ストリーミング） ----
@@ -503,6 +655,7 @@ async function send() {
   const c = costOf(usage);
   totalYen += c.usd * YEN_PER_USD;
   updateTotal();
+  addSpent(c.usd);
 
   if (streamError) {
     reply.remove(); messages.pop();
@@ -799,6 +952,384 @@ $("btnGhUpload").onclick = async () => {
     $("btnGhUpload").disabled = false;
   }
 };
+
+// ---- API に直接投げる（アプリを作る画面とは別。工房の決まり SYSTEM は使わない） ----
+// ストリーミングにしない＝返ってきた中身（JSON）をそのまま見せるため。
+// 返事の長さは絞らない（API に必ず要る max_tokens は、アプリを作る画面と同じ大きさ）。effort はアプリを作る画面と同じ medium。
+const D_MAX_TOKENS = 32000;
+const D_EFFORT = "medium";
+const D_TYPICAL_OUT = 1500;           // 料金の目安に使う「ふつうの返事の量」（トークン・考えた分を含む見込み＝本物で測って直す）
+const D_RULES_STORE = "koubou.directRules";
+
+// 選べるモデル（料金は 1M トークンあたりのドル・2026-12 時点の表。変わったらここを直す）。
+// キャッシュの書き込みは入力の 1.25 倍。Haiku 5.5 のキャッシュの読み出しは表に無く、入力の 0.1 倍の見込み。
+const MODELS = [
+  { id: "claude-opus-5-5",   name: "Opus 5.5",   note: "工房のふだんのモデル",   price: { input: 4.00, output: 20.00, cacheWrite: 5.00,  cacheRead: 0.20 } },
+  { id: "claude-sonnet-5-5", name: "Sonnet 5.5", note: "速さと賢さの中ほど",       price: { input: 2.00, output: 10.00, cacheWrite: 2.50,  cacheRead: 0.10 } },
+  { id: "claude-haiku-5-5",  name: "Haiku 5.5",  note: "いちばん安くて速い",       price: { input: 0.10, output: 0.50,  cacheWrite: 0.125, cacheRead: 0.01 } },
+  { id: "claude-fable-5-2",  name: "Fable 5.2",  note: "いちばん賢い・Opus の2倍の料金", price: { input: 8.00, output: 40.00, cacheWrite: 10.00, cacheRead: 0.20 } },
+];
+const modelOf = (id) => MODELS.find(m => m.id === id) || MODELS[0];
+const dModel = () => $("dModel").value;
+
+const RULE_A_SAMPLE ="あなたは塾の室長の文章を手伝う係です。短く、箇条書きで答える。";
+const RULE_B_SAMPLE = "あなたは塾の室長の文章を手伝う係です。保護者に送る、ていねいで温かい文で答える。3文以内。";
+const SPLITTER_SYSTEM = `あなたは頼みを分ける係です。渡された頼みを、別々に同時に進められる3つの小さな頼みに分けてください。
+それぞれ、それだけ読んでも分かる日本語の1〜2文にする。
+出すのは JSON の配列（文字列3つ）だけ。説明やコードブロックは付けない。例：["…","…","…"]`;
+const MERGER_SYSTEM = `あなたはまとめ係です。元の頼みと、それを3つに分けて得た答えが渡されます。
+重なりを除き、食い違いがあればそう書いたうえで、元の頼みへの1つの答えにまとめてください。日本語で。`;
+const CHECKER_SYSTEM = `あなたは確認係です。「頼み」と、それへの「答え」が渡されます。
+答えを作り直さず、答えの中の間違い・言い過ぎ・抜け・頼みとずれている所を探して、箇条書きで短く出してください。それぞれに、なぜそう思うかを1行添える。
+見つからなければ「見つかりませんでした」と書く。自分で確かめられないことは「確かめられない」と書く。日本語で。`;
+
+const STAGES = [
+  { id: 1, title: "1 そのまま投げる", calls: 1,
+    lead: "頼みの文を、決まり（system）を付けずに Claude（API）へ1回送ります。送った中身と返ってきた中身を、そのまま（JSON）並べて見せます。",
+    learn: "学べること：API に送るのは文字の入った箱（JSON）1つ、返ってくるのも箱1つ。料金は文字の量（トークン）で決まる。",
+    sample: "「早めに準備しよう」を、中学生に伝わる言い方で3つ言い換えて。" },
+  { id: 2, title: "2 決まりを変えて比べる", calls: 2,
+    lead: "同じ頼みを、決まり（system）だけ変えて2回（同時に）送ります。決まりは自分で書き換えられます。",
+    learn: "学べること：頼みの文が同じでも、決まりで答えが変わる。工房の「アプリを作る」画面は、決まりに「HTML を1つ出す」と書いてあるのでアプリが返ってくる。",
+    sample: "冬期講習の申し込みの締め切りが12月20日だと知らせる文を書いて。" },
+  { id: 3, title: "3 分けて投げる", calls: 5,
+    lead: "大きな頼みを Claude に3つに分けてもらい、3つを同時に送り、最後に1つにまとめてもらいます（全部で5回）。",
+    learn: "学べること：分けて同時に送ると、1つずつ順に送るより早く終わる。そのかわり、分けた数だけ料金がかかる。",
+    sample: "新しく入った講師に渡す「はじめての1週間」のメモを作って。塾の1日の流れ、生徒への声かけ、保護者から聞かれたときの答え方の3つについて。" },
+  { id: 4, title: "4 別の目で確かめる", calls: 2,
+    lead: "1回目で答えを作り、2回目は別の決まり（確認係）に、その答えを「間違いを探して」と渡します（全部で2回）。",
+    learn: "学べること：Claude の「できました」を信じきらず、別の目で確かめる仕組み。ただし別の目も見落とす＝最後は自分で確かめる。",
+    sample: "中学2年の数学「一次関数」の傾きを、例を1つ入れて3行で説明して。" },
+  { id: 5, title: "5 モデルを変えて比べる", calls: 0,
+    lead: "同じ頼みを、印を付けたモデルそれぞれに1回ずつ（同時に）送ります。答え・かかった秒・料金を並べて見比べます。",
+    learn: "学べること：モデルによって、答えの出来・速さ・料金が変わる。高いモデルがいつも要るとは限らない＝頼みに合うモデルを選ぶ。",
+    sample: "保護者面談で使う「家庭学習のすすめ方」のアドバイスを、5つの箇条書きで。" },
+];
+
+let dStage = 1, dBusy = false, dTotalUsd = 0;
+const dOuts = {};
+for (const s of STAGES) { const d = document.createElement("div"); d.hidden = true; $("dOuts").appendChild(d); dOuts[s.id] = d; }
+
+function updateDTotal() { $("dTotal").textContent = "この画面の料金 " + yen(dTotalUsd); }
+function dEl(tag, cls, text, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// 料金の目安（押す前に出す）。日本語は1文字≒1トークン強で見積もる。
+function tok(s) { return Math.ceil((s || "").length * 1.2) + 10; }
+function estimate(stage, p, ra, rb, models) {
+  let list; // [送る量（トークン）, 前の返事をいくつ送り直すか, モデル]
+  const m = dModel();
+  if (stage === 1) list = [[tok(p), 0, m]];
+  if (stage === 2) list = [[tok(ra) + tok(p), 0, m], [tok(rb) + tok(p), 0, m]];
+  if (stage === 3) list = [[tok(SPLITTER_SYSTEM) + tok(p), 0, m], [60, 0, m], [60, 0, m], [60, 0, m], [tok(MERGER_SYSTEM) + tok(p), 3, m]];
+  if (stage === 4) list = [[tok(p), 0, m], [tok(CHECKER_SYSTEM) + tok(p), 1, m]];
+  if (stage === 5) list = models.map(id => [tok(p), 0, id]);
+  const usd = (out) => list.reduce((s, [i, k, id]) => { const P = modelOf(id).price; return s + ((i + k * out) * P.input + out * P.output) / 1e6; }, 0);
+  return { calls: list.length, typ: usd(D_TYPICAL_OUT) };
+}
+function checkedModels() { return [...document.querySelectorAll("#dModels input:checked")].map(c => c.value); }
+
+function askConfirm(est) {
+  return new Promise((resolve) => {
+    $("dcCalls").textContent = "Claude を " + est.calls + " 回呼びます。";
+    $("dcYen").textContent = "料金の目安：約 " + yen(est.typ) + "（返事が長くなると、そのぶん増えます）";
+    $("dcCheck").checked = false; $("dcGo").disabled = true;
+    const d = $("dConfirm");
+    const done = (v) => { if (d.open) d.close(); resolve(v); };
+    $("dcGo").onclick = () => done(true);
+    $("dcCancel").onclick = () => done(false);
+    d.oncancel = (e) => { e.preventDefault(); done(false); };
+    d.showModal();
+  });
+}
+$("dcCheck").onchange = () => { $("dcGo").disabled = !$("dcCheck").checked; };
+
+// 1回呼ぶ。返すもの：送った中身・返った中身・かかった時間・料金・答えの文
+async function callApi(system, user, model = dModel()) {
+  const body = {
+    model,
+    max_tokens: D_MAX_TOKENS,
+    ...(system ? { system } : {}),
+    output_config: { effort: D_EFFORT },
+    messages: [{ role: "user", content: user }],
+  };
+  const headers = { "content-type": "application/json", "anthropic-version": API_VERSION };
+  if (!DEV_PROXY) {
+    headers["x-api-key"] = loadKey();
+    headers["anthropic-dangerous-direct-browser-access"] = "true";
+  }
+  const t0 = performance.now();
+  let res;
+  try {
+    res = await fetch(DEV_PROXY ? "/v1/messages" : API_URL, { method: "POST", headers, body: JSON.stringify(body) });
+  } catch (e) {
+    return { ok: false, body, json: null, ms: performance.now() - t0, error: ["Claude につながりませんでした（ネットの接続）。", "ネットにつながっているか確かめて、もう一度「投げる」。"] };
+  }
+  let json = null;
+  try { json = await res.json(); } catch {}
+  const ms = performance.now() - t0;
+  if (!res.ok || !json) return { ok: false, body, json, ms, error: explainHttpError(res.status, json, "「投げる」") };
+  const cost = costOf(json.usage || {}, modelOf(model).price);
+  dTotalUsd += cost.usd; updateDTotal();
+  addSpent(cost.usd);
+  const text = (json.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+  return { ok: true, body, json, ms, cost, text, stop: json.stop_reason };
+}
+const usable = (r) => r.ok && r.stop !== "refusal" && r.text;
+
+function newCard(parent, title, rule) {
+  const el = dEl("div", "d-card", null, parent);
+  dEl("h4", "", title, el);
+  if (rule) dEl("div", "rule", "決まり：" + rule, el);
+  const t = dEl("div", "d-text", "投げています…", el);
+  return { el, t };
+}
+function fillCard(card, r, openJson) {
+  const { el, t } = card;
+  if (!r.ok) {
+    el.classList.add("err");
+    t.textContent = r.error[0] + "\n次に：" + r.error[1];
+  } else {
+    let s = r.text || "（文字の返事がありません）";
+    if (r.stop === "refusal") s = "Claude がこの頼みを断りました。頼み方を変えてもう一度。";
+    else if (r.stop === "max_tokens") s += "\n\n⚠️ 返事が長すぎて途中で切れました。";
+    t.textContent = s;
+    if (r.stop !== "refusal" && r.text) addFiles(el, r.text);
+    const c = r.cost;
+    dEl("span", "cost",
+      "今回 " + yen(c.usd) + "・" + (r.ms / 1000).toFixed(1) + " 秒・送った量 " + (c.inT + c.cw + c.cr).toLocaleString() +
+      " トークン／返ってきた量 " + c.outT.toLocaleString() + " トークン", el);
+  }
+  const det = dEl("details", "", null, el);
+  det.open = !!openJson;
+  dEl("summary", "", "送った中身と返った中身（JSON）", det);
+  const g = dEl("div", "d-json", null, det);
+  const pane = (h, obj, note) => {
+    const w = dEl("div", "", null, g);
+    dEl("h5", "", h, w);
+    dEl("pre", "", obj == null ? "（なし）" : JSON.stringify(obj, null, 2), w);
+    if (note) dEl("div", "note", note, w);
+  };
+  pane("送った中身", r.body, "合言葉（キー）は中身ではなく見出し（ヘッダ）で送るので、ここには出ません。");
+  pane("返った中身", r.json, "usage＝使った量（料金のもと）。type が thinking の所は Claude が考えた跡で、返ってきた量に入ります。");
+}
+
+// ---- 返事の中のコードを取り出す：SVG は描く・どれもファイルで保存できる ----
+const EXT = { svg: "svg", csv: "csv", tsv: "tsv", html: "html", json: "json", md: "md", markdown: "md", js: "js", javascript: "js", css: "css", py: "py", python: "py", xml: "xml", txt: "txt", text: "txt" };
+const MIME = { svg: "image/svg+xml", csv: "text/csv", tsv: "text/tab-separated-values", html: "text/html", json: "application/json", md: "text/markdown", js: "text/javascript", css: "text/css", xml: "application/xml" };
+let dFileNo = 0;
+function codeBlocks(text) {
+  const out = [];
+  const re = /```([\w+-]*)[^\n]*\n([\s\S]*?)```/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const lang = (m[1] || "").toLowerCase(), body = m[2].replace(/\n$/, "");
+    const isSvg = lang === "svg" || /^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/i.test(body);
+    out.push({ ext: isSvg ? "svg" : (EXT[lang] || "txt"), body, isSvg });
+  }
+  if (!out.length) { // コードブロックなしで SVG だけが返ってきたとき
+    const raw = text.match(/<svg[\s>][\s\S]*<\/svg>/i);
+    if (raw) out.push({ ext: "svg", body: raw[0], isSvg: true });
+  }
+  return out;
+}
+function saveFile(name, body, ext) {
+  // CSV・TSV は Excel で文字化けしないよう先頭に BOM を付ける
+  const parts = (ext === "csv" || ext === "tsv") ? ["﻿", body] : [body];
+  const url = URL.createObjectURL(new Blob(parts, { type: (MIME[ext] || "text/plain") + ";charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function addFiles(el, text) {
+  const box = dEl("div", "d-files", null, el);
+  const n = ++dFileNo;
+  codeBlocks(text).forEach((b, i) => {
+    const f = dEl("div", "d-file", null, box);
+    const row = dEl("div", "row", null, f);
+    dEl("span", "", (b.isSvg ? "図（SVG）" : "コード（." + b.ext + "）") + "・" + b.body.length.toLocaleString() + " 文字", row);
+    dEl("span", "spacer", null, row);
+    const name = "koubou-" + n + "-" + (i + 1) + "." + b.ext;
+    dEl("button", "", "ファイルで保存（" + name + "）", row).onclick = () => saveFile(name, b.body, b.ext);
+    if (b.isSvg) {
+      // 囲い（sandbox・スクリプトは動かさない）の中で描く＝工房の保存に触れない
+      const fr = document.createElement("iframe");
+      fr.setAttribute("sandbox", "");
+      fr.title = "返ってきた図";
+      fr.srcdoc = '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:"><style>html,body{margin:0;height:100%}body{display:grid;place-items:center;background:#fff}svg{max-width:100%;max-height:100%;height:auto}</style>' + b.body;
+      f.appendChild(fr);
+    }
+  });
+  const row = dEl("div", "row", null, box);
+  dEl("span", "spacer", null, row);
+  const name = "koubou-" + n + "-answer.txt";
+  dEl("button", "", "答え全体をファイルで保存（" + name + "）", row).onclick = () => saveFile(name, text, "txt");
+}
+
+function parseParts(text) {
+  const m = (text || "").match(/\[[\s\S]*\]/);
+  if (!m) return null;
+  try {
+    const a = JSON.parse(m[0]);
+    if (Array.isArray(a) && a.length >= 2 && a.every(x => typeof x === "string" && x.trim())) return a.slice(0, 3).map(s => s.trim());
+  } catch {}
+  return null;
+}
+
+const RUNNERS = {
+  1: async (p, out) => {
+    fillCard(newCard(out, "返ってきた答え"), await callApi(null, p), true);
+  },
+  2: async (p, out, ra, rb) => {
+    const g = dEl("div", "d-two", null, out);
+    const ca = newCard(g, "決まり A で", ra), cb = newCard(g, "決まり B で", rb);
+    await Promise.all([
+      callApi(ra, p).then(r => fillCard(ca, r)),
+      callApi(rb, p).then(r => fillCard(cb, r)),
+    ]);
+    dEl("div", "note", "頼みの文は同じです。違うのは決まり（system）だけ。答えの長さ・言い方・形を見比べてください。", out);
+  },
+  3: async (p, out) => {
+    dEl("div", "d-sec", "① 分ける（1回）", out);
+    const c0 = newCard(out, "3つに分けた頼み", "頼みを分ける係");
+    const r0 = await callApi(SPLITTER_SYSTEM, p);
+    fillCard(c0, r0);
+    if (!usable(r0)) return;
+    const parts = parseParts(r0.text);
+    if (!parts) { dEl("div", "warnText", "3つに分けた形で返ってきませんでした（返事は上）。もう一度「投げる」を押してください。", out); return; }
+    dEl("div", "d-sec", "② " + parts.length + "つを同時に投げる（" + parts.length + "回）", out);
+    const g = dEl("div", "d-three", null, out);
+    const cards = parts.map((q, i) => newCard(g, "その" + (i + 1) + "：" + q));
+    const t0 = performance.now();
+    const rs = await Promise.all(parts.map((q, i) => callApi(null, q).then(r => { fillCard(cards[i], r); return r; })));
+    const wall = (performance.now() - t0) / 1000, sum = rs.reduce((s, r) => s + r.ms, 0) / 1000;
+    dEl("div", "note", "同時に投げて " + wall.toFixed(1) + " 秒。1つずつ順に投げていたら 約 " + sum.toFixed(1) + " 秒（" + parts.length + "つの時間の合計）。", out);
+    if (!rs.every(usable)) { dEl("div", "warnText", "どれかがうまくいかなかったので、まとめは投げませんでした。", out); return; }
+    dEl("div", "d-sec", "③ まとめる（1回）", out);
+    const user = "元の頼み：\n" + p + "\n\n" + parts.map((q, i) => "【その" + (i + 1) + "】" + q + "\n答え：\n" + rs[i].text).join("\n\n");
+    fillCard(newCard(out, "まとめた答え", "まとめ係"), await callApi(MERGER_SYSTEM, user));
+  },
+  4: async (p, out) => {
+    const g = dEl("div", "d-two", null, out);
+    const c1 = newCard(g, "1回目：答え"), c2 = newCard(g, "2回目：別の目", "確認係（間違いを探す）");
+    c2.t.textContent = "1回目が終わるのを待っています…";
+    const r1 = await callApi(null, p);
+    fillCard(c1, r1);
+    if (!usable(r1)) { c2.t.textContent = "1回目がうまくいかなかったので、投げませんでした。"; return; }
+    c2.t.textContent = "投げています…";
+    fillCard(c2, await callApi(CHECKER_SYSTEM, "頼み：\n" + p + "\n\n答え：\n" + r1.text));
+    dEl("div", "note", "確認係の指摘も「できました」と同じく仮です。指摘が本当か、自分で1回確かめてください。", out);
+  },
+  5: async (p, out, ra, rb, models) => {
+    const g = dEl("div", models.length >= 3 ? "d-three" : "d-two", null, out);
+    const cards = models.map(id => { const m = modelOf(id); return newCard(g, m.name, m.note + "（入力 $" + m.price.input + "・出力 $" + m.price.output + "／100万トークン）"); });
+    const rs = await Promise.all(models.map((id, i) => callApi(null, p, id).then(r => { fillCard(cards[i], r); return r; })));
+    const ok = rs.map((r, i) => ({ r, m: modelOf(models[i]) })).filter(x => x.r.ok);
+    if (ok.length >= 2) {
+      const fast = ok.reduce((a, b) => a.r.ms <= b.r.ms ? a : b), cheap = ok.reduce((a, b) => a.r.cost.usd <= b.r.cost.usd ? a : b);
+      dEl("div", "note", "いちばん速かった：" + fast.m.name + "（" + (fast.r.ms / 1000).toFixed(1) + " 秒）／いちばん安かった：" + cheap.m.name + "（" + yen(cheap.r.cost.usd) + "）。出来の良し悪しは、読んで自分で決めてください。", out);
+    }
+  },
+};
+
+function loadRules() {
+  const r = lsGet(D_RULES_STORE, {});
+  $("dRuleA").value = r.a || RULE_A_SAMPLE;
+  $("dRuleB").value = r.b || RULE_B_SAMPLE;
+}
+const dDrafts = {};   // 段ごとの頼みの文（段を切り替えても残す）
+function setStage(n) {
+  dDrafts[dStage] = $("dPrompt").value;
+  $("dPrompt").value = dDrafts[n] || "";
+  dStage = n;
+  const s = STAGES.find(x => x.id === n);
+  document.querySelectorAll(".d-tab").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.stage) === n)));
+  $("dLead").textContent = s.lead;
+  $("dLearn").textContent = s.learn;
+  $("dRules").hidden = n !== 2;
+  $("dModelRow").hidden = n === 5;
+  $("dModels").hidden = n !== 5;
+  $("dPrompt").placeholder = "例：" + s.sample;
+  updateRunLabel();
+  for (const id in dOuts) dOuts[id].hidden = Number(id) !== n;
+  $("dStatus").textContent = "";
+}
+function updateRunLabel() {
+  const s = STAGES.find(x => x.id === dStage);
+  $("dRun").textContent = "投げる（" + (dStage === 5 ? checkedModels().length : s.calls) + "回）";
+}
+// モデルの欄をつくる（段1〜4は1つ選ぶ・段5は印を付けたものを全部）
+for (const m of MODELS) {
+  const o = document.createElement("option");
+  o.value = m.id; o.textContent = m.name + "（" + m.note + "）";
+  $("dModel").appendChild(o);
+  const lab = dEl("label", "check", null, $("dModels"));
+  const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.value = m.id; cb.checked = m.id !== "claude-fable-5-2";
+  cb.onchange = updateRunLabel;
+  lab.append(cb, document.createTextNode(m.name + "（" + m.note + "）"));
+}
+function setDBusy(on) {
+  dBusy = on;
+  $("dRun").disabled = on;
+  document.querySelectorAll(".d-tab, #dModel, #dModels input").forEach(b => { b.disabled = on; });
+  $("btnMode").disabled = on;
+  $("dStatus").textContent = on ? "投げています…" : "";
+}
+
+async function dRun() {
+  if (dBusy) return;
+  const p = $("dPrompt").value.trim();
+  if (!p) { $("dPrompt").focus(); $("dStatus").textContent = "頼みの文を書いてください（「見本の文を入れる」でも）。"; return; }
+  if (!loadKey() && !DEV_PROXY) { openKeyDialog(); return; }
+  const ra = $("dRuleA").value.trim(), rb = $("dRuleB").value.trim();
+  if (dStage === 2 && (!ra || !rb)) { $("dStatus").textContent = "決まり A と B の両方を書いてください。"; return; }
+  const models = checkedModels();
+  if (dStage === 5 && models.length < 2) { $("dStatus").textContent = "比べるモデルに2つ以上、印を付けてください。"; return; }
+  const est = estimate(dStage, p, ra, rb, models);
+  if (!(await askConfirm(est))) return;
+  if (dStage === 2) lsSet(D_RULES_STORE, { a: ra, b: rb });
+  const stage = dStage, out = dOuts[stage];
+  out.innerHTML = "";
+  const when = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+  dEl("div", "d-sec", STAGES.find(x => x.id === stage).title + "（" + (stage === 5 ? "" : "モデル：" + modelOf(dModel()).name + "・") + when + "）", out);
+  const before = dTotalUsd;
+  setDBusy(true);
+  try {
+    await RUNNERS[stage](p, out, ra, rb, models);
+  } catch (e) {
+    dEl("div", "warnText", "工房の中で思わぬことが起きました（" + String(e && e.message || e).slice(0, 120) + "）。続くなら高橋さんに相談。", out);
+  } finally {
+    dEl("div", "note", "この回の料金の合計：" + yen(dTotalUsd - before) + "（押す前の目安は 約 " + yen(est.typ) + "）", out);
+    setDBusy(false);
+  }
+}
+
+document.querySelectorAll(".d-tab").forEach(b => { b.onclick = () => setStage(Number(b.dataset.stage)); });
+$("dRun").onclick = dRun;
+$("dPrompt").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) dRun(); });
+$("dExample").onclick = () => { $("dPrompt").value = STAGES.find(x => x.id === dStage).sample; $("dPrompt").focus(); };
+$("dRulesReset").onclick = () => { $("dRuleA").value = RULE_A_SAMPLE; $("dRuleB").value = RULE_B_SAMPLE; };
+
+function setMode(direct) {
+  $("build").hidden = direct;
+  $("direct").hidden = !direct;
+  $("btnMode").textContent = direct ? "アプリを作る" : "API に直接投げる";
+  $("total").hidden = direct; $("btnNew").hidden = direct; $("btnTut").hidden = direct;
+}
+$("btnMode").onclick = () => setMode($("direct").hidden);
+loadRules();
+setStage(1);
+
+$("btnSpent").onclick = openSpent;
+$("btnSpentClose").onclick = () => $("spentDialog").close();
+updateSpent();
 
 $("btnHelp").onclick = () => $("helpDialog").showModal();
 $("btnHelpClose").onclick = () => $("helpDialog").close();

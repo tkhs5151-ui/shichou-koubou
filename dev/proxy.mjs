@@ -47,6 +47,25 @@ catch(e){document.getElementById('s').textContent='この画面では保存で�
   tick();
 }
 
+// KOUBOU_MOCK=1 で stream なしのとき（「API に直接投げる」画面）：決まった JSON を返す。
+function mockJson(res, body) {
+  const user = String((body.messages && body.messages[0] && body.messages[0].content) || "");
+  const system = String(body.system || "");
+  let text;
+  if (system.includes("分ける係")) text = JSON.stringify(["（模擬）その1の頼み", "（模擬）その2の頼み", "（模擬）その3の頼み"]);
+  else if (system.includes("確認係")) text = "（模擬の確認）\n- 見つかりませんでした";
+  else if (/SVG|図/.test(user)) text = "（模擬）図と表です。\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\"><rect x=\"10\" y=\"60\" width=\"40\" height=\"50\" fill=\"#c0582b\"/><rect x=\"80\" y=\"30\" width=\"40\" height=\"80\" fill=\"#2e7d4f\"/><rect x=\"150\" y=\"10\" width=\"40\" height=\"100\" fill=\"#3b6db3\"/><image href=\"https://example.com/x.png\" width=\"10\" height=\"10\"/></svg>\n```\n\n```csv\n月,人数\n10月,12\n11月,18\n12月,25\n```";
+  else text = "（模擬の返事・" + (body.model || "") + "）" + (system ?"［決まり：" + system.slice(0, 20) + "…］" : "") + "\n" + user.slice(0, 60);
+  const json = {
+    id: "msg_mock", type: "message", role: "assistant", model: body.model || "claude-opus-5-5",
+    content: [{ type: "thinking", thinking: "", signature: "mocksig" }, { type: "text", text }],
+    stop_reason: "end_turn", stop_sequence: null,
+    usage: { input_tokens: Math.ceil((system.length + user.length) * 1.2) + 10, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 300 },
+  };
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(JSON.stringify(json));
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && (req.url === "/" || req.url.startsWith("/?") || req.url === "/index.html")) {
@@ -55,8 +74,12 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (req.method === "POST" && req.url === "/v1/messages" && process.env.KOUBOU_MOCK === "1") {
-      for await (const _ of req) { /* 読み捨て */ }
-      mockStream(res);
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      let body = {};
+      try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch {}
+      if (body.stream) mockStream(res);
+      else setTimeout(() => mockJson(res, body), 400 + Math.floor(Math.random() * 1200));
       return;
     }
     if (req.method === "POST" && req.url === "/v1/messages") {
