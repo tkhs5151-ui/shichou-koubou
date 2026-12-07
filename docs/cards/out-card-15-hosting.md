@@ -60,8 +60,8 @@ date: 2026-12-06
 
 ## 作る側のメモ（高橋さん向け）
 - GitHub Pages の制限（商用・パスワードの送信）は、工房のキー入力が少し触れる＝工房を Cloudflare Pages に置く理由の1つ（票の D）。
-- Cloudflare Pages の無料枠＝ビルド月500回・1サイト2万ファイル・1ファイル25MiB（出典 https://developers.cloudflare.com/pages/platform/limits/）。⚠️ 確かめていない＝商用に使ってよいか・Access の無料枠。使う前に `log-account-service-2026` でも照らす。
-- Vercel は ref-gijutsu-stack の記録どおり非商用＝室長の業務利用には勧めない。
+- Cloudflare Pages の無料枠＝ビルド月500回・1サイト2万ファイル・1ファイル25MiB（出典 https://developers.cloudflare.com/pages/platform/limits/）。⚠️ 確かめていない＝商用に使ってよいか・Access の無料枠。使う前に Cloudflare の公式の説明でも確かめる。
+- Vercel の無料枠は、高橋さんの記録では非商用（個人利用に限る）＝室長の業務利用には勧めない。
 
 ## 次に読む
 - card-16 合言葉（キー・トークン）の扱いと、漏れたとき
