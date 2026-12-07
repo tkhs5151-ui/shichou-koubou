@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">使いやすさを確かめる流れ</title>
+<desc id="d">説明なしで人に渡し、触ってもらい、手が止まった所と言ったことをメモし、そこを直す。これを2〜3人でくり返す。</desc>
+<rect x="0" y="0" width="640" height="280" fill="#ffffff"/>
+<text x="320" y="40" text-anchor="middle" font-size="17" fill="#444441" font-weight="bold">黙って見て、止まった所を直す</text>
+<rect x="21" y="70" width="130" height="90" rx="10" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="86" y="100" text-anchor="middle" font-size="16" fill="#444441" font-weight="bold">渡す</text>
+<text x="86" y="124" text-anchor="middle" font-size="12" fill="#5F5E5A">説明しない</text>
+<text x="86" y="142" text-anchor="middle" font-size="12" fill="#5F5E5A">手を出さない</text>
+<rect x="177" y="70" width="130" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="242" y="100" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">触ってもらう</text>
+<text x="242" y="124" text-anchor="middle" font-size="12" fill="#185FA5">開く・入れる・</text>
+<text x="242" y="142" text-anchor="middle" font-size="12" fill="#185FA5">結果を見る</text>
+<rect x="333" y="70" width="130" height="90" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="398" y="100" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">止まった所</text>
+<text x="398" y="124" text-anchor="middle" font-size="12" fill="#633806">手が止まった所と</text>
+<text x="398" y="142" text-anchor="middle" font-size="12" fill="#633806">言ったことをメモ</text>
+<rect x="489" y="70" width="130" height="90" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="554" y="100" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">直す</text>
+<text x="554" y="124" text-anchor="middle" font-size="12" fill="#0F6E56">言葉・画面の流れ</text>
+<text x="554" y="142" text-anchor="middle" font-size="12" fill="#0F6E56">最初の画面</text>
+<line x1="153" y1="115" x2="173" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="309" y1="115" x2="329" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="115" x2="485" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<path d="M554,162 V205 H86 V166" fill="none" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="230" text-anchor="middle" font-size="13" fill="#444441">2〜3人でくり返す</text>
+<text x="320" y="252" text-anchor="middle" font-size="12" fill="#5F5E5A">止まった場所＝看板が要る場所</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

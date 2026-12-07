@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">アプリを置く場所の違い</title>
+<desc id="d">左の作ったアプリから、3つの置き場所へ矢印が伸びる。GitHub Pages は誰でも見られる掲示板、Cloudflare Pages は Access を足すと見る人を絞れる掲示板、Vercel はサーバーの仕事もできる貸し店舗で、それぞれの注意が黄色で添えてある。</desc>
+<rect x="0" y="0" width="640" height="400" fill="#ffffff"/>
+<rect x="20" y="150" width="170" height="100" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="105" y="186" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">作ったアプリ</text>
+<text x="105" y="208" text-anchor="middle" font-size="13" fill="#185FA5">（ファイル）</text>
+<text x="105" y="232" text-anchor="middle" font-size="12" fill="#185FA5">URL を付けて配る</text>
+<text x="105" y="290" text-anchor="middle" font-size="12" fill="#5F5E5A">場所ごとに違う：</text>
+<text x="105" y="308" text-anchor="middle" font-size="12" fill="#5F5E5A">見られる人・</text>
+<text x="105" y="326" text-anchor="middle" font-size="12" fill="#5F5E5A">タダの範囲・</text>
+<text x="105" y="344" text-anchor="middle" font-size="12" fill="#5F5E5A">仕事に使えるか</text>
+<rect x="260" y="30" width="360" height="100" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="278" y="56" font-size="16" fill="#085041" font-weight="bold">GitHub Pages（町内の掲示板）</text>
+<text x="278" y="80" font-size="13" fill="#085041">貼れば誰でも見られる</text>
+<rect x="278" y="90" width="324" height="30" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="290" y="110" font-size="12" fill="#633806">無料は Public のみ・商用に使わない</text>
+<rect x="260" y="150" width="360" height="100" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="278" y="176" font-size="16" fill="#085041" font-weight="bold">Cloudflare Pages（鍵つきの扉）</text>
+<text x="278" y="200" font-size="13" fill="#085041">Access を足すと見る人を絞れる</text>
+<rect x="278" y="210" width="324" height="30" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="290" y="230" font-size="12" fill="#633806">無料の細かい範囲は未確認</text>
+<rect x="260" y="270" width="360" height="100" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="278" y="296" font-size="16" fill="#085041" font-weight="bold">Vercel（厨房つきの貸し店舗）</text>
+<text x="278" y="320" font-size="13" fill="#085041">サーバーの仕事もできる</text>
+<rect x="278" y="330" width="324" height="30" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="290" y="350" font-size="12" fill="#633806">無料は個人・非商用だけ＝塾の仕事に注意</text>
+<line x1="196" y1="190" x2="254" y2="84" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="196" y1="200" x2="254" y2="200" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="196" y1="210" x2="254" y2="316" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

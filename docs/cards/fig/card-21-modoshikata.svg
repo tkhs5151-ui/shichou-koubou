@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">戻し方</title>
+<desc id="d">上に、変えるたびに残る履歴（版1から版4）が並び、動かなくなった版4から気に入った版2へ矢印で戻れる。下に、別の場所に置くバックアップと、コミットの一言は何を変えたか書くという注意がある。</desc>
+<rect x="0" y="0" width="640" height="330" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">戻れる場所を先に作っておく</text>
+<rect x="20" y="50" width="600" height="170" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="40" y="76" font-size="16" fill="#0C447C" font-weight="bold">履歴（変えるたびのコミット）</text>
+<rect x="40" y="92" width="120" height="52" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="100" y="114" text-anchor="middle" font-size="14" fill="#0C447C" font-weight="bold">版1</text>
+<text x="100" y="134" text-anchor="middle" font-size="12" fill="#0C447C">最初の形</text>
+<rect x="190" y="92" width="120" height="52" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="250" y="114" text-anchor="middle" font-size="14" fill="#0C447C" font-weight="bold">版2</text>
+<text x="250" y="134" text-anchor="middle" font-size="12" fill="#0C447C">色を変えた</text>
+<rect x="340" y="92" width="120" height="52" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="400" y="114" text-anchor="middle" font-size="14" fill="#0C447C" font-weight="bold">版3</text>
+<text x="400" y="134" text-anchor="middle" font-size="12" fill="#0C447C">ボタンを足した</text>
+<rect x="490" y="92" width="120" height="52" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="550" y="114" text-anchor="middle" font-size="14" fill="#633806" font-weight="bold">版4（今）</text>
+<text x="550" y="134" text-anchor="middle" font-size="12" fill="#633806">動かなくなった</text>
+<line x1="162" y1="118" x2="186" y2="118" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="312" y1="118" x2="336" y2="118" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="462" y1="118" x2="486" y2="118" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<path d="M550,146 Q400,206 254,150" fill="none" stroke="#5F5E5A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="400" y="204" text-anchor="middle" font-size="12" fill="#444441">気に入った版へ戻れる</text>
+<rect x="20" y="236" width="380" height="76" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="210" y="262" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">バックアップ（写し）</text>
+<text x="210" y="284" text-anchor="middle" font-size="12" fill="#085041">別の場所に置いた写し</text>
+<text x="210" y="302" text-anchor="middle" font-size="12" fill="#085041">履歴ごと消えても残る</text>
+<rect x="420" y="236" width="200" height="76" rx="12" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="520" y="264" text-anchor="middle" font-size="13" fill="#633806">コミットの一言は</text>
+<text x="520" y="284" text-anchor="middle" font-size="13" fill="#633806">「修正」だけにしない</text>
+<text x="520" y="303" text-anchor="middle" font-size="12" fill="#633806">何を変えたか書く</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

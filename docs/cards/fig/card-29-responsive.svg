@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">レスポンシブ</title>
+<desc id="d">左の PC の広い画面では中身が横に2列、右のスマホの細い画面では同じ中身が縦に1列に並び、ボタンが指で押せる大きさになる。viewport の1行が無いとスマホで文字が豆粒になる。</desc>
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">幅に合わせて並び方を変える</text>
+<rect x="20" y="60" width="340" height="220" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="190" y="86" text-anchor="middle" font-size="15" fill="#0C447C" font-weight="bold">PC の広い画面</text>
+<rect x="40" y="100" width="300" height="30" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="190" y="120" text-anchor="middle" font-size="12" fill="#0C447C">見出し</text>
+<rect x="40" y="142" width="142" height="90" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="111" y="192" text-anchor="middle" font-size="13" fill="#0C447C">お知らせ</text>
+<rect x="198" y="142" width="142" height="90" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="269" y="192" text-anchor="middle" font-size="13" fill="#0C447C">時間割</text>
+<text x="190" y="260" text-anchor="middle" font-size="12" fill="#185FA5">横に2列</text>
+<line x1="366" y1="170" x2="438" y2="170" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="401" y="160" text-anchor="middle" font-size="12" fill="#444441">幅が狭いと</text>
+<rect x="445" y="50" width="160" height="260" rx="20" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="525" y="78" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">スマホ</text>
+<rect x="462" y="92" width="126" height="28" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="525" y="111" text-anchor="middle" font-size="12" fill="#085041">見出し</text>
+<rect x="462" y="128" width="126" height="56" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="525" y="161" text-anchor="middle" font-size="13" fill="#085041">お知らせ</text>
+<rect x="462" y="192" width="126" height="56" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="525" y="225" text-anchor="middle" font-size="13" fill="#085041">時間割</text>
+<rect x="462" y="256" width="126" height="38" rx="8" fill="#ffffff" stroke="#0F6E56"/>
+<text x="525" y="280" text-anchor="middle" font-size="12" fill="#085041">大きなボタン</text>
+<text x="525" y="330" text-anchor="middle" font-size="12" fill="#0F6E56">縦に1列・指で押せる</text>
+<rect x="20" y="294" width="340" height="52" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="190" y="315" text-anchor="middle" font-size="12" fill="#633806">viewport の1行が無いと</text>
+<text x="190" y="334" text-anchor="middle" font-size="12" fill="#633806">スマホで文字が豆粒になる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

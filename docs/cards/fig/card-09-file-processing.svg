@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">手元のファイルの処理</title>
+<desc id="d">元の Excel や CSV のファイルを Python が読むだけにして、並べ替え・集計・整形した結果を新しいファイルに書く流れの図。Python は .bat のファイルをダブルクリックして動かす。下に文字化けの注意。</desc>
+<rect x="0" y="0" width="640" height="310" fill="#ffffff"/>
+<rect x="20" y="50" width="160" height="150" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="100" y="82" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">元のファイル</text>
+<text x="100" y="104" text-anchor="middle" font-size="13" fill="#185FA5">Excel・CSV</text>
+<rect x="30" y="120" width="140" height="60" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="100" y="145" text-anchor="middle" font-size="12" fill="#0C447C">書き込まない</text>
+<text x="100" y="163" text-anchor="middle" font-size="12" fill="#0C447C">いつもきれいなまま</text>
+<rect x="240" y="50" width="160" height="150" rx="12" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="320" y="82" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">Python</text>
+<text x="320" y="104" text-anchor="middle" font-size="13" fill="#5F5E5A">処理のプログラム</text>
+<rect x="250" y="120" width="140" height="60" rx="6" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="320" y="145" text-anchor="middle" font-size="12" fill="#444441">.bat のファイルを</text>
+<text x="320" y="163" text-anchor="middle" font-size="12" fill="#444441">ダブルクリックで動く</text>
+<rect x="460" y="50" width="160" height="150" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="540" y="82" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">新しいファイル</text>
+<text x="540" y="104" text-anchor="middle" font-size="13" fill="#0F6E56">結果を書く先</text>
+<rect x="470" y="120" width="140" height="60" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="540" y="145" text-anchor="middle" font-size="12" fill="#085041">並べ替え・集計・整形</text>
+<text x="540" y="163" text-anchor="middle" font-size="12" fill="#085041">失敗したら作り直す</text>
+<line x1="182" y1="125" x2="236" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="402" y1="125" x2="456" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="210" y="116" text-anchor="middle" font-size="12" fill="#444441">読むだけ</text>
+<text x="430" y="116" text-anchor="middle" font-size="12" fill="#444441">書く</text>
+<rect x="20" y="228" width="600" height="60" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="252" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">文字化けに気をつける</text>
+<text x="320" y="274" text-anchor="middle" font-size="12" fill="#633806">Excel で保存した CSV と、プログラムが期待する文字の種類が違うと日本語が崩れる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

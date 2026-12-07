@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">本番と試し、環境変数</title>
+<desc id="d">上に1つの台本（プログラム）があり、合言葉は名前だけが書いてある。左の稽古場（試し）には試しの値、右の本番には本番の値を、環境変数として外から渡す。</desc>
+<rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+<rect x="170" y="20" width="300" height="80" rx="10" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="320" y="52" text-anchor="middle" font-size="16" fill="#444441" font-weight="bold">台本（プログラム）は1つ</text>
+<text x="320" y="78" text-anchor="middle" font-size="13" fill="#5F5E5A">合言葉は「名前だけ」書く</text>
+<line x1="260" y1="100" x2="160" y2="146" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="380" y1="100" x2="480" y2="146" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="188" y="120" text-anchor="end" font-size="12" fill="#444441">試しの値を渡す</text>
+<text x="452" y="120" text-anchor="start" font-size="12" fill="#444441">本番の値を渡す</text>
+<rect x="20" y="150" width="270" height="170" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="155" y="180" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">稽古場（試し）</text>
+<text x="155" y="202" text-anchor="middle" font-size="13" fill="#185FA5">壊れても困るのは作り手だけ</text>
+<rect x="40" y="218" width="230" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="155" y="240" text-anchor="middle" font-size="13" fill="#0C447C">試しのデータ</text>
+<rect x="40" y="262" width="230" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="155" y="284" text-anchor="middle" font-size="13" fill="#0C447C">試しの合言葉</text>
+<rect x="350" y="150" width="270" height="170" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="485" y="180" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">本番</text>
+<text x="485" y="202" text-anchor="middle" font-size="13" fill="#0F6E56">みんなが使っている版</text>
+<rect x="370" y="218" width="230" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="485" y="240" text-anchor="middle" font-size="13" fill="#085041">本当のデータ</text>
+<rect x="370" y="262" width="230" height="34" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="485" y="284" text-anchor="middle" font-size="13" fill="#633806">本物の合言葉は本番だけ</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

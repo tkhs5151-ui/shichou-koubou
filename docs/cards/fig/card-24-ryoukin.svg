@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">料金</title>
+<desc id="d">1回目から4回目へ、送る文の柱が階段のように高くなる。前に送った分を毎回送り直すので、後になるほど1回が高い。前に送った分は数分内なら安く読めるが、間をあけると割増で置き直しになり、上限に来ると止まる。</desc>
+<rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">会話は毎回、最初から送り直す</text>
+<line x1="30" y1="300" x2="460" y2="300" stroke="#5F5E5A" stroke-width="1.5"/>
+<rect x="60" y="260" width="70" height="40" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="170" y="250" width="70" height="50" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="170" y="210" width="70" height="40" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="280" y="200" width="70" height="100" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="280" y="160" width="70" height="40" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="390" y="150" width="70" height="150" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="390" y="110" width="70" height="40" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="95" y="320" text-anchor="middle" font-size="13" fill="#444441">1回目</text>
+<text x="205" y="320" text-anchor="middle" font-size="13" fill="#444441">2回目</text>
+<text x="315" y="320" text-anchor="middle" font-size="13" fill="#444441">3回目</text>
+<text x="425" y="320" text-anchor="middle" font-size="13" fill="#444441">4回目</text>
+<line x1="95" y1="235" x2="420" y2="92" stroke="#5F5E5A" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="170" y="120" text-anchor="middle" font-size="13" fill="#444441">後になるほど1回が高い</text>
+<rect x="480" y="110" width="18" height="18" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="506" y="124" font-size="13" fill="#085041">前に送った分</text>
+<text x="480" y="148" font-size="12" fill="#085041">数分内なら安く読める</text>
+<rect x="480" y="166" width="18" height="18" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="506" y="180" font-size="13" fill="#0C447C">今回足した分</text>
+<text x="480" y="204" font-size="12" fill="#0C447C">返事の文も料金に入る</text>
+<rect x="470" y="226" width="150" height="62" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="545" y="252" text-anchor="middle" font-size="12" fill="#633806">間をあけると</text>
+<text x="545" y="272" text-anchor="middle" font-size="12" fill="#633806">割増で置き直し</text>
+<rect x="470" y="300" width="150" height="46" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="545" y="328" text-anchor="middle" font-size="13" fill="#633806">上限で止まる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">作らない判断</title>
+<desc id="d">困りごとへの答えを、軽いほうから5段に並べた図。やめる・減らす、紙や置き場所の工夫、今ある道具、よそのサービス、作る。右の列は直すのは誰かで、作るときだけ作った人が面倒を見ることになり、直す人を決めないとずっと続く。</desc>
+<rect x="0" y="0" width="640" height="330" fill="#ffffff"/>
+<text x="240" y="34" text-anchor="middle" font-size="14" fill="#444441" font-weight="bold">軽いほうから順に考える</text>
+<text x="530" y="34" text-anchor="middle" font-size="14" fill="#444441" font-weight="bold">直すのは誰か</text>
+<text x="32" y="70" text-anchor="middle" font-size="12" fill="#5F5E5A">軽い</text>
+<line x1="32" y1="80" x2="32" y2="250" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="32" y="272" text-anchor="middle" font-size="12" fill="#5F5E5A">重い</text>
+<rect x="60" y="52" width="360" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="240" y="75" text-anchor="middle" font-size="14" fill="#085041">1 やめる・減らす</text>
+<rect x="60" y="96" width="360" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="240" y="119" text-anchor="middle" font-size="14" fill="#085041">2 紙や置き場所の工夫</text>
+<rect x="60" y="140" width="360" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="240" y="163" text-anchor="middle" font-size="14" fill="#085041">3 今ある道具（Excel の関数など）</text>
+<rect x="60" y="184" width="360" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="240" y="207" text-anchor="middle" font-size="14" fill="#085041">4 よそのサービスを使う</text>
+<rect x="60" y="228" width="360" height="36" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="240" y="251" text-anchor="middle" font-size="14" fill="#633806" font-weight="bold">5 作る</text>
+<rect x="440" y="52" width="180" height="36" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="530" y="75" text-anchor="middle" font-size="13" fill="#085041">要らない</text>
+<rect x="440" y="96" width="180" height="36" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="530" y="119" text-anchor="middle" font-size="13" fill="#085041">現場の人が自分で</text>
+<rect x="440" y="140" width="180" height="36" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="530" y="163" text-anchor="middle" font-size="13" fill="#085041">現場の人が自分で</text>
+<rect x="440" y="184" width="180" height="36" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="530" y="207" text-anchor="middle" font-size="13" fill="#085041">サービスの側</text>
+<rect x="440" y="228" width="180" height="36" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="530" y="243" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">作った人</text>
+<text x="530" y="259" text-anchor="middle" font-size="12" fill="#633806">（決めないと、ずっと）</text>
+<text x="320" y="300" text-anchor="middle" font-size="13" fill="#444441">直す人が決まらないなら、まだ作る段ではない</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">ブラウザとサーバー</title>
+<desc id="d">左に室長の PC のブラウザ（客席）、右に遠くのサーバー（厨房）。間をインターネットの矢印がつなぐ。ブラウザの中のものはその PC だけ、サーバーのものはみんなで分け合える。</desc>
+<rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+<rect x="20" y="40" width="250" height="210" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="145" y="70" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">ブラウザ（客席）</text>
+<text x="145" y="92" text-anchor="middle" font-size="13" fill="#185FA5">室長の PC の Edge・Chrome</text>
+<rect x="40" y="108" width="210" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="145" y="130" text-anchor="middle" font-size="13" fill="#0C447C">画面を見せる・ボタンを押す</text>
+<rect x="40" y="150" width="210" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="145" y="172" text-anchor="middle" font-size="13" fill="#0C447C">工房のアプリはここで全部動く</text>
+<rect x="40" y="192" width="210" height="44" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="145" y="210" text-anchor="middle" font-size="12" fill="#633806">ここに置いたもの＝この PC だけ</text>
+<text x="145" y="227" text-anchor="middle" font-size="12" fill="#633806">（F12 で中身をのぞける）</text>
+<rect x="370" y="40" width="250" height="210" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="495" y="70" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">サーバー（厨房）</text>
+<text x="495" y="92" text-anchor="middle" font-size="13" fill="#0F6E56">遠くでずっと動くコンピューター</text>
+<rect x="390" y="108" width="210" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="495" y="130" text-anchor="middle" font-size="13" fill="#085041">データをしまう・計算する</text>
+<rect x="390" y="150" width="210" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="495" y="172" text-anchor="middle" font-size="13" fill="#085041">合言葉は本当はここに置く</text>
+<rect x="390" y="192" width="210" height="44" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="495" y="210" text-anchor="middle" font-size="12" fill="#085041">ここに置いたもの＝</text>
+<text x="495" y="227" text-anchor="middle" font-size="12" fill="#085041">みんなで分け合える</text>
+<line x1="276" y1="125" x2="362" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="364" y1="165" x2="278" y2="165" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="117" text-anchor="middle" font-size="12" fill="#444441">注文</text>
+<text x="320" y="185" text-anchor="middle" font-size="12" fill="#444441">料理</text>
+<text x="320" y="275" text-anchor="middle" font-size="12" fill="#5F5E5A">あいだはインターネット</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

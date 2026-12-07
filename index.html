@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室長の工房</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #222; --sub: #666; --line: #ddd8cc;
+    --accent: #c0582b; --accent-ink: #fff; --ok: #2e7d4f; --warn: #a65d00; --err: #b3261e;
+    --you: #eef3fb; --claude: #faf6ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b19; --panel: #262522; --ink: #eee; --sub: #aaa; --line: #3a3833;
+      --accent: #e07a4a; --accent-ink: #1c1b19; --ok: #6cc08b; --warn: #e0a050; --err: #ff8a80;
+      --you: #263040; --claude: #302b22;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    display: flex; flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+    border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  header h1 { font-size: 17px; margin: 0; }
+  header .spacer { flex: 1; }
+  header .total { color: var(--sub); font-size: 13px; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); padding: 6px 12px;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(320px, 420px) 1fr; min-height: 0; }
+  #left { display: flex; flex-direction: column; border-right: 1px solid var(--line); min-height: 0; background: var(--panel); }
+  #right { display: flex; flex-direction: column; min-height: 0; }
+  .bar { padding: 8px 12px; font-size: 13px; color: var(--sub); border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  .bar .spacer { flex: 1; }
+  iframe { flex: 1; border: 0; background: #fff; width: 100%; }
+  #empty { flex: 1; display: grid; place-items: center; color: var(--sub); text-align: center; padding: 24px; }
+
+  #log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { border-radius: 10px; padding: 8px 12px; white-space: pre-wrap; word-break: break-word; }
+  .msg.you { background: var(--you); align-self: flex-end; max-width: 90%; }
+  .msg.claude { background: var(--claude); }
+  .msg .cost { display: block; margin-top: 6px; font-size: 13px; color: var(--sub); white-space: normal; }
+  .msg .cost b { color: var(--ink); }
+  .msg details { margin-top: 4px; font-size: 12px; color: var(--sub); white-space: normal; }
+  .msg.error { background: transparent; border: 1px solid var(--err); color: var(--err); }
+  .msg.error .next { display: block; margin-top: 4px; color: var(--ink); }
+  .hint { color: var(--sub); font-size: 13px; padding: 4px 2px; }
+
+  #composer { border-top: 1px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  textarea {
+    font: inherit; width: 100%; min-height: 84px; resize: vertical; padding: 8px 10px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row .spacer { flex: 1; }
+  .note { font-size: 12px; color: var(--sub); }
+  #status { font-size: 13px; color: var(--sub); }
+
+  dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); max-width: 520px; width: calc(100% - 32px); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h2 { margin-top: 0; font-size: 17px; }
+  dialog input { font: inherit; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  dialog p, dialog li { font-size: 14px; }
+  .saved { color: var(--ok); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; grid-template-rows: auto minmax(360px, 1fr); }
+    #left { border-right: 0; border-bottom: 1px solid var(--line); max-height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>室長の工房</h1>
+  <span class="spacer"></span>
+  <span class="total" id="total">この会話の料金 0円</span>
+  <button id="btnNew" title="会話を消して最初から">新しく始める</button>
+  <button id="btnKey">Claude の合言葉</button>
+</header>
+
+<main>
+  <section id="left">
+    <div id="log">
+      <p class="hint">作ってほしいアプリを日本語で頼んでください。Claude が HTML 1枚のアプリを作り、右の枠でその場で動きます。返事ごとに、かかった料金を円で出します。</p>
+      <p class="hint">Claude の出来は毎回少しずつ違います。違って当たり前です。</p>
+    </div>
+    <div id="composer">
+      <textarea id="prompt" placeholder="例：入試の日（2027年2月10日）まで、あと何日かを大きく表示するカウントダウンを作って"></textarea>
+      <div class="row">
+        <span id="status"></span>
+        <span class="spacer"></span>
+        <button id="btnExample">見本の文を入れる</button>
+        <button id="btnSend" class="primary">頼む</button>
+      </div>
+      <div class="note">頼む文は Anthropic（Claude の会社）に送られます。生徒の名前・成績は書かないでください。</div>
+    </div>
+  </section>
+
+  <section id="right">
+    <div class="bar">
+      <span>右の枠＝作ったアプリ（囲いの中で動く）</span>
+      <span class="spacer"></span>
+      <button id="btnReload" disabled>もう一度動かす</button>
+    </div>
+    <div id="empty">まだ何も作っていません。<br>左で頼むと、ここにアプリが出ます。</div>
+    <iframe id="frame" sandbox="allow-scripts" title="作ったアプリ" hidden></iframe>
+  </section>
+</main>
+
+<dialog id="keyDialog">
+  <h2>Claude の合言葉（API のキー）</h2>
+  <p>高橋さんから受け取った合言葉を貼ってください。この PC のこのブラウザにだけ保存されます。工房のコードや GitHub には入りません。</p>
+  <p id="keyState" class="saved"></p>
+  <input id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant- で始まる長い文字">
+  <ul>
+    <li>人に見せない・LINE やメールに貼らない。</li>
+    <li>漏れたかもと思ったら、すぐ高橋さんに知らせる（消して作り直せます）。</li>
+  </ul>
+  <div class="row">
+    <button id="btnKeyDelete">この PC から消す</button>
+    <span class="spacer"></span>
+    <button id="btnKeyClose">閉じる</button>
+    <button id="btnKeySave" class="primary">保存</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+
+// ---- 決まっていること ----
+const MODEL = "claude-opus-5-5";
+const API_URL = "https://api.anthropic.com/v1/messages";
+const API_VERSION = "2026-10-21";
+// 料金（1M トークンあたりのドル・Claude Opus 5.5）。キャッシュの書き込みは 5 分の割増（1.25 倍）。
+const PRICE = { input: 4.00, output: 20.00, cacheWrite: 5.00, cacheRead: 0.20 };
+// ドル→円は目安の固定値（実際の請求は Console の使用量で見る）。
+const YEN_PER_USD = 155;
+
+// ① 工房の決まり（固定）。会話のたびに同じ文を送る＝キャッシュが効く。
+const SYSTEM = `あなたは「室長の工房」の中で、塾の室長が頼んだ小さなアプリを作る係です。
+
+決まり：
+- 返事は日本語。最初に、何を作ったかを1〜3行で短く書く。そのあとに、完成した HTML 文書を1つだけ \`\`\`html のコードブロックで出す。
+- HTML は1枚で完結させる。CSS と JavaScript は同じファイルの中に書く。外のファイル・CDN・フォント・画像・API を読み込まない（ネットにつながらなくても動くこと）。
+- アプリは囲い（sandbox の iframe）の中で動く。localStorage などの保存は失敗することがあるので、保存を使うときは try/catch で包み、失敗しても画面が落ちないようにし、「この画面では保存できません」と一言出す。alert・confirm・prompt は使わない（囲いでは動かない）。
+- 画面の文字は日本語。頼まれなくても、見やすく使いやすく整える（文字の大きさ・余白・スマホの幅でも崩れない）。
+- 生徒の名前・成績などの個人情報を例や初期値に入れない。
+- 直してと頼まれたら、前の HTML を土台に直し、毎回ファイル全体を出し直す。
+- 分からない所は、作ったうえで最後に1行で聞き返してよい。`;
+
+const EXAMPLE = "入試の日（2027年2月10日）まで、あと何日かを大きく表示するカウントダウンを作って。日付は画面で変えられるようにして。";
+
+// ---- 状態 ----
+const KEY_STORE = "koubou.claudeKey";
+let messages = [];       // API に送り直す会話（assistant は content ブロックのまま持つ）
+let totalYen = 0;
+let lastHtml = "";
+let busy = false;
+
+// 開発用：http://localhost で ?devproxy=1 のときだけ、手元の試し用プロキシ経由で呼ぶ（キーはプロキシ側）。
+const DEV_PROXY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  && new URLSearchParams(location.search).get("devproxy") === "1";
+
+const $ = (id) => document.getElementById(id);
+
+function loadKey() { try { return localStorage.getItem(KEY_STORE) || ""; } catch { return ""; } }
+function saveKey(k) { try { localStorage.setItem(KEY_STORE, k); return true; } catch { return false; } }
+function deleteKey() { try { localStorage.removeItem(KEY_STORE); } catch {} }
+
+function yen(usd) {
+  const y = usd * YEN_PER_USD;
+  if (y < 1) return y.toFixed(2) + "円";
+  if (y < 10) return y.toFixed(1) + "円";
+  return Math.round(y).toLocaleString("ja-JP") + "円";
+}
+
+function costOf(u) {
+  const inT = u.input_tokens || 0, outT = u.output_tokens || 0;
+  const cw = u.cache_creation_input_tokens || 0, cr = u.cache_read_input_tokens || 0;
+  const usd = (inT * PRICE.input + outT * PRICE.output + cw * PRICE.cacheWrite + cr * PRICE.cacheRead) / 1e6;
+  return { usd, inT, outT, cw, cr };
+}
+
+// ---- 画面 ----
+function addMsg(kind, text) {
+  const el = document.createElement("div");
+  el.className = "msg " + kind;
+  el.textContent = text;
+  $("log").appendChild(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+}
+
+function addError(title, next) {
+  const el = addMsg("error", title);
+  if (next) {
+    const n = document.createElement("span");
+    n.className = "next";
+    n.textContent = "次に：" + next;
+    el.appendChild(n);
+  }
+}
+
+function setBusy(on, status) {
+  busy = on;
+  $("btnSend").disabled = on;
+  $("btnNew").disabled = on;
+  $("status").textContent = status || "";
+}
+
+function showApp(html) {
+  lastHtml = html;
+  $("empty").hidden = true;
+  const f = $("frame");
+  f.hidden = false;
+  f.srcdoc = html;
+  $("btnReload").disabled = false;
+}
+
+function updateTotal() {
+  $("total").textContent = "この会話の料金 " + yen(totalYen / YEN_PER_USD);
+}
+
+// ---- 返事から HTML を取り出す ----
+function extractHtml(text) {
+  const fenced = text.match(/```html\s*\n([\s\S]*?)```/i);
+  if (fenced) return fenced[1].trim();
+  const open = text.match(/```html\s*\n([\s\S]*)$/i); // 途中で切れたとき
+  if (open) return open[1].trim();
+  const raw = text.match(/<!DOCTYPE html[\s\S]*<\/html>/i);
+  return raw ? raw[0] : "";
+}
+
+function explanationOf(text) {
+  const i = text.search(/```html/i);
+  const head = (i >= 0 ? text.slice(0, i) : text).trim();
+  const j = text.lastIndexOf("```");
+  const tail = (i >= 0 && j > i) ? text.slice(j + 3).trim() : "";
+  return [head, tail].filter(Boolean).join("\n\n") || "（説明なし）";
+}
+
+// ---- エラーを日本語に ----
+function explainHttpError(status, body) {
+  const msg = (body && body.error && body.error.message) || "";
+  if (status === 401) return ["Claude の合言葉が違うか、期限が切れています。", "右上の「Claude の合言葉」で貼り直す。直らなければ高橋さんに相談。"];
+  if (status === 403) return ["この合言葉では使えない操作です。", "高橋さんに相談。"];
+  if (status === 400 && /limit|上限|spend/i.test(msg)) return ["今月使える金額の上限に届きました。", "高橋さんに相談。"];
+  if (status === 400) return ["頼み方の形が受け付けられませんでした（" + msg.slice(0, 120) + "）。", "「新しく始める」を押してもう一度。続くなら高橋さんに相談。"];
+  if (status === 429) return ["短い間に頼みすぎました。", "1分ほど待ってからもう一度「頼む」。"];
+  if (status === 529 || status >= 500) return ["Claude 側が混んでいるか、調子が悪いようです。", "少し待ってからもう一度「頼む」。"];
+  return ["うまくいきませんでした（" + status + "）。", "もう一度「頼む」。続くなら高橋さんに相談。"];
+}
+
+// ---- API を呼ぶ（ストリーミング） ----
+async function send() {
+  if (busy) return;
+  const text = $("prompt").value.trim();
+  if (!text) { $("prompt").focus(); return; }
+  const key = loadKey();
+  if (!key && !DEV_PROXY) { openKeyDialog(); return; }
+
+  addMsg("you", text);
+  $("prompt").value = "";
+  messages.push({ role: "user", content: text });
+  setBusy(true, "Claude が作っています…");
+
+  const reply = addMsg("claude", "");
+  const body = {
+    model: MODEL,
+    max_tokens: 32000,
+    stream: true,
+    system: SYSTEM,
+    cache_control: { type: "ephemeral" },   // 会話の送り直しをキャッシュで安くする
+    output_config: { effort: "medium" },
+    messages,
+  };
+  const headers = {
+    "content-type": "application/json",
+    "anthropic-version": API_VERSION,
+  };
+  if (!DEV_PROXY) {
+    headers["x-api-key"] = key;
+    headers["anthropic-dangerous-direct-browser-access"] = "true"; // ブラウザから直接呼ぶための専用ヘッダ
+  }
+
+  const started = performance.now();
+  let res;
+  try {
+    res = await fetch(DEV_PROXY ? "/v1/messages" : API_URL, { method: "POST", headers, body: JSON.stringify(body) });
+  } catch (e) {
+    reply.remove(); messages.pop();
+    addError("Claude につながりませんでした（ネットの接続）。", "ネットにつながっているか確かめて、もう一度「頼む」。");
+    $("prompt").value = text;
+    setBusy(false);
+    return;
+  }
+  if (!res.ok) {
+    let errBody = null;
+    try { errBody = await res.json(); } catch {}
+    reply.remove(); messages.pop();
+    const [t, n] = explainHttpError(res.status, errBody);
+    addError(t, n);
+    $("prompt").value = text;
+    setBusy(false);
+    return;
+  }
+
+  // SSE を読む
+  const blocks = [];      // 送り直す content ブロック（thinking も署名ごと残す）
+  let usage = {};
+  let stopReason = null;
+  let streamError = null;
+  let fullText = "";
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        const dataLine = chunk.split("\n").filter(l => l.startsWith("data:")).map(l => l.slice(5).trim()).join("");
+        if (!dataLine) continue;
+        let ev; try { ev = JSON.parse(dataLine); } catch { continue; }
+        switch (ev.type) {
+          case "message_start": usage = { ...ev.message.usage }; break;
+          case "content_block_start": blocks[ev.index] = { ...ev.content_block }; break;
+          case "content_block_delta": {
+            const b = blocks[ev.index], d = ev.delta;
+            if (d.type === "text_delta") {
+              b.text = (b.text || "") + d.text; fullText += d.text;
+              const shown = fullText.length;
+              reply.textContent = "作っています…（" + shown.toLocaleString("ja-JP") + " 文字）";
+            } else if (d.type === "thinking_delta") {
+              b.thinking = (b.thinking || "") + d.thinking;
+              $("status").textContent = "Claude が考えています…";
+            } else if (d.type === "signature_delta") {
+              b.signature = (b.signature || "") + d.signature;
+            }
+            break;
+          }
+          case "message_delta":
+            if (ev.delta && ev.delta.stop_reason) stopReason = ev.delta.stop_reason;
+            if (ev.usage) usage = { ...usage, ...Object.fromEntries(Object.entries(ev.usage).filter(([, v]) => v != null)) };
+            break;
+          case "error": streamError = ev.error; break;
+        }
+      }
+    }
+  } catch (e) {
+    streamError = { message: String(e) };
+  }
+
+  const secs = ((performance.now() - started) / 1000).toFixed(0);
+  const c = costOf(usage);
+  totalYen += c.usd * YEN_PER_USD;
+  updateTotal();
+
+  if (streamError) {
+    reply.remove(); messages.pop();
+    addError("返事の途中で止まりました（" + (streamError.type || streamError.message || "") + "）。", "少し待ってからもう一度「頼む」。この回の料金：" + yen(c.usd));
+    $("prompt").value = text;
+    setBusy(false);
+    return;
+  }
+  if (stopReason === "refusal") {
+    reply.remove(); messages.pop();
+    addError("Claude がこの頼みを断りました。", "頼み方を変えてもう一度。この回の料金：" + yen(c.usd));
+    setBusy(false);
+    return;
+  }
+
+  messages.push({ role: "assistant", content: blocks.filter(Boolean) });
+  const html = extractHtml(fullText);
+  reply.textContent = explanationOf(fullText);
+  if (stopReason === "max_tokens") {
+    reply.textContent += "\n\n⚠️ 返事が長すぎて途中で切れました。右の枠は途中までの形です。";
+  }
+  if (html) showApp(html);
+  else reply.textContent += "\n\n⚠️ 返事の中に HTML が見つかりませんでした。「HTML 1枚で作って」と頼み直してください。";
+
+  const cost = document.createElement("span");
+  cost.className = "cost";
+  cost.innerHTML = "今回 <b>" + yen(c.usd) + "</b>・" + secs + " 秒";
+  reply.appendChild(cost);
+  const det = document.createElement("details");
+  det.innerHTML = "<summary>くわしく</summary>";
+  const p = document.createElement("div");
+  p.textContent =
+    "送った量 " + (c.inT + c.cw + c.cr).toLocaleString() + " トークン（うち割引で読み直し " + c.cr.toLocaleString() + "・割増で置いた " + c.cw.toLocaleString() + "）／返ってきた量 " +
+    c.outT.toLocaleString() + " トークン／$" + c.usd.toFixed(4) + "（1ドル＝" + YEN_PER_USD + "円の目安）／" + MODEL;
+  det.appendChild(p);
+  reply.appendChild(det);
+  $("log").scrollTop = $("log").scrollHeight;
+  setBusy(false);
+}
+
+// ---- 合言葉の画面 ----
+function openKeyDialog() {
+  const k = loadKey();
+  $("keyState").textContent = k ? "保存済み（末尾 " + k.slice(-4) + "）" : (DEV_PROXY ? "開発用プロキシで動いています（合言葉は不要）" : "まだ保存されていません");
+  $("keyInput").value = "";
+  $("keyDialog").showModal();
+}
+$("btnKey").onclick = openKeyDialog;
+$("btnKeyClose").onclick = () => $("keyDialog").close();
+$("btnKeySave").onclick = () => {
+  const k = $("keyInput").value.trim();
+  if (!k) return;
+  if (!k.startsWith("sk-ant-")) { $("keyState").textContent = "sk-ant- で始まっていません。貼り間違いがないか見てください。"; return; }
+  if (saveKey(k)) { $("keyDialog").close(); $("status").textContent = "合言葉を保存しました。"; }
+  else $("keyState").textContent = "このブラウザでは保存できませんでした。";
+};
+$("btnKeyDelete").onclick = () => { deleteKey(); $("keyState").textContent = "この PC から消しました。"; };
+
+// ---- そのほか ----
+$("btnSend").onclick = send;
+$("prompt").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send(); });
+$("btnExample").onclick = () => { $("prompt").value = EXAMPLE; $("prompt").focus(); };
+$("btnReload").onclick = () => { if (lastHtml) { $("frame").srcdoc = ""; setTimeout(() => showApp(lastHtml), 0); } };
+$("btnNew").onclick = () => {
+  if (busy) return;
+  messages = []; totalYen = 0; lastHtml = ""; updateTotal();
+  [...$("log").querySelectorAll(".msg")].forEach(el => el.remove());
+  $("frame").hidden = true; $("frame").srcdoc = ""; $("empty").hidden = false; $("btnReload").disabled = true;
+  $("status").textContent = "新しい会話です。";
+};
+if (!loadKey() && !DEV_PROXY) $("status").textContent = "はじめに右上の「Claude の合言葉」を保存してください。";
+if (DEV_PROXY) $("status").textContent = "開発用プロキシで動いています。";
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">目標・完了条件・確かめ方</title>
+<desc id="d">左から目標（何のために作るか）、完了条件（どうなったら終わりか）、確かめ方（終わりをどう見るか）の3つが矢印で並び、それぞれに旅とアプリの例がある。下に、変わったら書き直してよいと添えてある。</desc>
+<rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">作る前に3つを短く決める</text>
+<rect x="20" y="56" width="180" height="160" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="110" y="86" text-anchor="middle" font-size="17" fill="#0C447C" font-weight="bold">目標</text>
+<text x="110" y="108" text-anchor="middle" font-size="13" fill="#185FA5">何のために作るか</text>
+<line x1="40" y1="122" x2="180" y2="122" stroke="#85B7EB"/>
+<text x="110" y="144" text-anchor="middle" font-size="12" fill="#0C447C">旅＝行き先</text>
+<text x="110" y="168" text-anchor="middle" font-size="12" fill="#0C447C">アプリ＝講師が</text>
+<text x="110" y="186" text-anchor="middle" font-size="12" fill="#0C447C">授業前に残り回数を</text>
+<text x="110" y="204" text-anchor="middle" font-size="12" fill="#0C447C">一目で見る</text>
+<line x1="204" y1="136" x2="224" y2="136" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="230" y="56" width="180" height="160" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="320" y="86" text-anchor="middle" font-size="17" fill="#0C447C" font-weight="bold">完了条件</text>
+<text x="320" y="108" text-anchor="middle" font-size="13" fill="#185FA5">どうなったら終わりか</text>
+<line x1="250" y1="122" x2="390" y2="122" stroke="#85B7EB"/>
+<text x="320" y="144" text-anchor="middle" font-size="12" fill="#0C447C">旅＝宿で湯に入れた</text>
+<text x="320" y="168" text-anchor="middle" font-size="12" fill="#0C447C">アプリ＝スマホで</text>
+<text x="320" y="186" text-anchor="middle" font-size="12" fill="#0C447C">開いても文字が</text>
+<text x="320" y="204" text-anchor="middle" font-size="12" fill="#0C447C">切れない</text>
+<line x1="414" y1="136" x2="434" y2="136" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="440" y="56" width="180" height="160" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="530" y="86" text-anchor="middle" font-size="17" fill="#085041" font-weight="bold">確かめ方</text>
+<text x="530" y="108" text-anchor="middle" font-size="13" fill="#0F6E56">終わりをどう見るか</text>
+<line x1="460" y1="122" x2="600" y2="122" stroke="#5DCAA5"/>
+<text x="530" y="144" text-anchor="middle" font-size="12" fill="#085041">旅＝宿の看板と鍵</text>
+<text x="530" y="168" text-anchor="middle" font-size="12" fill="#085041">アプリ＝スマホで</text>
+<text x="530" y="186" text-anchor="middle" font-size="12" fill="#085041">URL を開いて見る</text>
+<rect x="20" y="234" width="600" height="46" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="262" text-anchor="middle" font-size="13" fill="#633806">変わったら書き直してよい</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

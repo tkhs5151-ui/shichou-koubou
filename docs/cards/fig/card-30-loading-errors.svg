@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">読み込み中と失敗</title>
+<desc id="d">ボタンを押して遠くに頼むと、待っている間は「作っています…」を出してボタンを一時休みにする。返事が来たら結果を出し、来なかったら何が起きたかと次に何をするかを一文で出し、入力は消さない。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">待つ間と、来なかったときを決めておく</text>
+<rect x="20" y="120" width="130" height="90" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="85" y="156" text-anchor="middle" font-size="15" fill="#0C447C" font-weight="bold">ボタンを押す</text>
+<text x="85" y="182" text-anchor="middle" font-size="12" fill="#0C447C">遠くに頼む</text>
+<line x1="152" y1="165" x2="184" y2="165" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="190" y="100" width="180" height="130" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="280" y="128" text-anchor="middle" font-size="15" fill="#0C447C" font-weight="bold">待っている間</text>
+<text x="280" y="156" text-anchor="middle" font-size="13" fill="#0C447C">「作っています…」</text>
+<text x="280" y="180" text-anchor="middle" font-size="12" fill="#0C447C">くるくる回る印</text>
+<text x="280" y="202" text-anchor="middle" font-size="12" fill="#0C447C">ボタンは一時休み</text>
+<line x1="376" y1="140" x2="424" y2="104" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="376" y1="190" x2="424" y2="226" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="430" y="54" width="190" height="90" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="525" y="86" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">返事が来た</text>
+<text x="525" y="114" text-anchor="middle" font-size="13" fill="#085041">結果を画面に出す</text>
+<rect x="430" y="160" width="190" height="140" rx="12" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="525" y="188" text-anchor="middle" font-size="15" fill="#633806" font-weight="bold">来なかった</text>
+<text x="525" y="212" text-anchor="middle" font-size="12" fill="#633806">何が起きたか</text>
+<text x="525" y="232" text-anchor="middle" font-size="12" fill="#633806">次に何をするか</text>
+<text x="525" y="252" text-anchor="middle" font-size="12" fill="#633806">を一文で出す</text>
+<text x="525" y="280" text-anchor="middle" font-size="12" fill="#633806">入力は消さない</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

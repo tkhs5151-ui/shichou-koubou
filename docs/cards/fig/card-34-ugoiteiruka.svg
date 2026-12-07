@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">動いているかを知る：ログと見張り</title>
+<desc id="d">真ん中に公開したアプリがあり、そこからログ（いつ何が起きたかの記録）、見張り（止まったら知らせる）、使われ方（何回開かれたか）の3つが出ている。ログに人のことは残しすぎない。</desc>
+<rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+<rect x="220" y="130" width="200" height="80" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="320" y="164" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">公開したアプリ</text>
+<text x="320" y="190" text-anchor="middle" font-size="12" fill="#0F6E56">目の前を離れて動く</text>
+<rect x="20" y="30" width="180" height="80" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="110" y="62" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">ログ（記録）</text>
+<text x="110" y="88" text-anchor="middle" font-size="12" fill="#185FA5">いつ・何が起きたか</text>
+<rect x="440" y="30" width="180" height="80" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="530" y="62" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">見張り</text>
+<text x="530" y="88" text-anchor="middle" font-size="12" fill="#185FA5">止まったら知らせる</text>
+<rect x="20" y="230" width="180" height="80" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="110" y="262" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">使われ方</text>
+<text x="110" y="288" text-anchor="middle" font-size="12" fill="#185FA5">何回・どの画面が</text>
+<rect x="440" y="230" width="180" height="80" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="530" y="262" text-anchor="middle" font-size="13" fill="#633806">ログに書くのは</text>
+<text x="530" y="284" text-anchor="middle" font-size="13" fill="#633806">要るものだけ</text>
+<line x1="240" y1="130" x2="196" y2="114" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="400" y1="130" x2="444" y2="114" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="240" y1="210" x2="196" y2="226" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

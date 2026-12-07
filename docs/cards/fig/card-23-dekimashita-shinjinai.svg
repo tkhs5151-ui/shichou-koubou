@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">「できました」を信じない</title>
+<desc id="d">左の AI の「できました」は自己申告で仮の合格。真ん中で自分の手で確かめ（画面で押す・電卓で合わせる・スマホで開く）、右で確かめた範囲だけを「できた」と言う。</desc>
+<rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">「できました」は仮の合格</text>
+<rect x="20" y="56" width="170" height="150" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="105" y="86" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">AI の返事</text>
+<text x="105" y="114" text-anchor="middle" font-size="14" fill="#0C447C">「できました」</text>
+<text x="105" y="146" text-anchor="middle" font-size="12" fill="#185FA5">自己申告</text>
+<text x="105" y="166" text-anchor="middle" font-size="12" fill="#185FA5">見ていないものの予想</text>
+<line x1="196" y1="131" x2="229" y2="131" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="235" y="56" width="170" height="150" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="320" y="86" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">自分の手で確かめる</text>
+<text x="320" y="116" text-anchor="middle" font-size="13" fill="#085041">画面で押してみる</text>
+<text x="320" y="140" text-anchor="middle" font-size="13" fill="#085041">電卓で答え合わせ</text>
+<text x="320" y="164" text-anchor="middle" font-size="13" fill="#085041">スマホで開く</text>
+<line x1="411" y1="131" x2="444" y2="131" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="450" y="56" width="170" height="150" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="535" y="86" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">「できた」と言う</text>
+<text x="535" y="122" text-anchor="middle" font-size="13" fill="#085041">確かめた範囲だけ</text>
+<text x="535" y="142" text-anchor="middle" font-size="13" fill="#085041">を言葉にする</text>
+<rect x="20" y="224" width="600" height="50" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="254" text-anchor="middle" font-size="13" fill="#633806">PC で1回合った ≠ スマホでも合う</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">React：画面を部品で組み立てる</title>
+<desc id="d">左に画面があり、見出し・表の行・ボタンという部品を積み重ねてできている。右の状態（今のデータ）が変わると、React が画面の必要な所を自動で描き直す。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<rect x="20" y="40" width="310" height="250" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="175" y="70" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">画面＝部品の組み立て</text>
+<text x="175" y="92" text-anchor="middle" font-size="13" fill="#185FA5">部品＝コンポーネント</text>
+<rect x="40" y="108" width="270" height="28" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="175" y="127" text-anchor="middle" font-size="13" fill="#0C447C">見出し（部品）</text>
+<rect x="40" y="142" width="270" height="28" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="175" y="161" text-anchor="middle" font-size="13" fill="#0C447C">表の1行（部品）</text>
+<rect x="40" y="176" width="270" height="28" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="175" y="195" text-anchor="middle" font-size="13" fill="#0C447C">表の1行（同じ部品をもう1つ）</text>
+<rect x="40" y="210" width="270" height="28" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="175" y="229" text-anchor="middle" font-size="13" fill="#0C447C">ボタン（部品）</text>
+<text x="175" y="266" text-anchor="middle" font-size="12" fill="#185FA5">同じ部品は何度でも並べられる</text>
+<rect x="400" y="40" width="220" height="250" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="510" y="70" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">状態（今のデータ）</text>
+<rect x="420" y="108" width="180" height="44" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="510" y="136" text-anchor="middle" font-size="16" fill="#085041">点数：80 → 90</text>
+<text x="510" y="190" text-anchor="middle" font-size="13" fill="#085041">データが変わると</text>
+<text x="510" y="210" text-anchor="middle" font-size="13" fill="#085041">React が必要な所を</text>
+<text x="510" y="230" text-anchor="middle" font-size="13" fill="#085041">自動で描き直す</text>
+<line x1="394" y1="176" x2="336" y2="176" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="365" y="166" text-anchor="middle" font-size="12" fill="#444441">描き直す</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">関係する人をそろえる</title>
+<desc id="d">真ん中の道具を、使う人・入れる人・決める人・直す人の4つの役が囲む図。各役に、知っておくことと、塾の教室ならどの役か（室長・講師・本部・作った人）を書いている。下に、4つが埋まってから作ると添える。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<line x1="290" y1="150" x2="200" y2="110" stroke="#5F5E5A" stroke-width="2"/>
+<line x1="350" y1="150" x2="440" y2="110" stroke="#5F5E5A" stroke-width="2"/>
+<line x1="290" y1="160" x2="200" y2="200" stroke="#5F5E5A" stroke-width="2"/>
+<line x1="350" y1="160" x2="440" y2="200" stroke="#5F5E5A" stroke-width="2"/>
+<rect x="20" y="20" width="270" height="110" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="155" y="48" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">使う人</text>
+<text x="155" y="76" text-anchor="middle" font-size="12" fill="#0C447C">知る：何ができて、何ができないか</text>
+<text x="155" y="108" text-anchor="middle" font-size="12" fill="#185FA5">塾なら：室長・講師</text>
+<rect x="350" y="20" width="270" height="110" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="485" y="48" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">入れる人</text>
+<text x="485" y="76" text-anchor="middle" font-size="12" fill="#0C447C">知る：いつ・何を・どの形で</text>
+<text x="485" y="108" text-anchor="middle" font-size="12" fill="#185FA5">塾なら：講師（出欠・記録）</text>
+<rect x="20" y="180" width="270" height="110" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="155" y="208" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">決める人</text>
+<text x="155" y="236" text-anchor="middle" font-size="12" fill="#633806">知る：何のため・何を入れ・どこに置く</text>
+<text x="155" y="268" text-anchor="middle" font-size="12" fill="#BA7517">塾なら：本部</text>
+<rect x="350" y="180" width="270" height="110" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="485" y="208" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">直す人</text>
+<text x="485" y="236" text-anchor="middle" font-size="12" fill="#085041">知る：直し方・合言葉の置き場・やめ方</text>
+<text x="485" y="268" text-anchor="middle" font-size="12" fill="#0F6E56">塾なら：作った人</text>
+<circle cx="320" cy="155" r="34" fill="#ffffff" stroke="#444441" stroke-width="2"/>
+<text x="320" y="161" text-anchor="middle" font-size="16" fill="#444441" font-weight="bold">道具</text>
+<text x="320" y="310" text-anchor="middle" font-size="13" fill="#444441">4つが埋まってから作る／空いた役が、先に話す相手</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">入ってくる文字を信じない</title>
+<desc id="d">左に入ってくるもの（入力欄の文字、URL の末尾、読み込んだファイル、ほかのサービス、AI に読ませる文）。右上の「文字として出す」は安全な基本で、右下の「HTML として出す」は命令として効き、XSS につながる危ない道。</desc>
+<rect x="0" y="0" width="640" height="310" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">入ってくる文字は、文字として出す</text>
+<rect x="20" y="66" width="200" height="190" rx="12" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="120" y="96" text-anchor="middle" font-size="15" fill="#444441" font-weight="bold">入ってくるもの</text>
+<text x="120" y="128" text-anchor="middle" font-size="13" fill="#444441">入力欄の文字</text>
+<text x="120" y="152" text-anchor="middle" font-size="13" fill="#444441">URL の末尾</text>
+<text x="120" y="176" text-anchor="middle" font-size="13" fill="#444441">読み込んだファイル</text>
+<text x="120" y="200" text-anchor="middle" font-size="13" fill="#444441">ほかのサービス</text>
+<text x="120" y="224" text-anchor="middle" font-size="13" fill="#444441">AI に読ませる文</text>
+<line x1="226" y1="140" x2="312" y2="108" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="226" y1="190" x2="312" y2="222" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="52" width="300" height="100" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="470" y="80" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">文字として出す（基本）</text>
+<text x="470" y="106" text-anchor="middle" font-size="13" fill="#085041">&lt;b&gt; は &lt;b&gt; のまま見える</text>
+<text x="470" y="130" text-anchor="middle" font-size="12" fill="#085041">読み上げるだけの受付係</text>
+<rect x="320" y="168" width="300" height="118" rx="12" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="470" y="196" text-anchor="middle" font-size="15" fill="#633806" font-weight="bold">HTML として出す</text>
+<text x="470" y="222" text-anchor="middle" font-size="13" fill="#633806">&lt;b&gt; が命令として効く</text>
+<text x="470" y="246" text-anchor="middle" font-size="13" fill="#633806">プログラムまで動きうる</text>
+<text x="470" y="270" text-anchor="middle" font-size="12" fill="#633806">＝XSS（危ない）</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

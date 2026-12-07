@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">URL とリクエスト・レスポンス</title>
+<desc id="d">ブラウザが URL あてにリクエストを送り、相手のサーバーが3けたの番号付きのレスポンスを返す図。番号の1けた目が2ならうまくいった、4なら頼んだ側、5なら相手の側の問題。</desc>
+<rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+<rect x="20" y="30" width="200" height="120" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="120" y="62" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">ブラウザ</text>
+<text x="120" y="84" text-anchor="middle" font-size="13" fill="#185FA5">頼む側（自分）</text>
+<rect x="40" y="100" width="160" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="120" y="122" text-anchor="middle" font-size="13" fill="#0C447C">URL＝あて先の住所</text>
+<rect x="420" y="30" width="200" height="120" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="520" y="62" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">相手のサーバー</text>
+<text x="520" y="84" text-anchor="middle" font-size="13" fill="#0F6E56">返事をする側</text>
+<rect x="440" y="100" width="160" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="520" y="122" text-anchor="middle" font-size="13" fill="#085041">ページ・画像など</text>
+<line x1="226" y1="75" x2="414" y2="75" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="414" y1="115" x2="226" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="66" text-anchor="middle" font-size="12" fill="#444441">リクエスト「ください」</text>
+<text x="320" y="135" text-anchor="middle" font-size="12" fill="#444441">レスポンス＋3けたの番号</text>
+<text x="320" y="178" text-anchor="middle" font-size="13" fill="#5F5E5A">例：https://example.github.io/countdown/</text>
+<text x="320" y="210" text-anchor="middle" font-size="13" fill="#444441" font-weight="bold">番号の1けた目で、どちらの問題かわかる</text>
+<rect x="20" y="225" width="190" height="120" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="115" y="255" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">2で始まる（200）</text>
+<text x="115" y="285" text-anchor="middle" font-size="13" fill="#085041">うまくいった</text>
+<text x="115" y="307" text-anchor="middle" font-size="13" fill="#085041">中身が届く</text>
+<rect x="225" y="225" width="190" height="120" rx="12" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="255" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">4で始まる（404）</text>
+<text x="320" y="285" text-anchor="middle" font-size="13" fill="#633806">頼んだ側に原因</text>
+<text x="320" y="307" text-anchor="middle" font-size="12" fill="#633806">住所・合言葉・頼みすぎ</text>
+<rect x="430" y="225" width="190" height="120" rx="12" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="525" y="255" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">5で始まる（500）</text>
+<text x="525" y="285" text-anchor="middle" font-size="13" fill="#633806">相手の側の問題</text>
+<text x="525" y="307" text-anchor="middle" font-size="12" fill="#633806">時間をおいてやり直す</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

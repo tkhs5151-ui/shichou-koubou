@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">JSON の書き方</title>
+<desc id="d">左に JSON の例、右に読み方（名前と値が組になる・名前は二重引用符で囲む・組はカンマで区切る・値の種類）。下に、書式を1か所でも破ると機械は全体を読めないという注意。</desc>
+<rect x="0" y="0" width="640" height="330" fill="#ffffff"/>
+<rect x="20" y="30" width="300" height="210" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="170" y="56" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">JSON の例</text>
+<rect x="35" y="68" width="270" height="160" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="50" y="94" font-size="14" fill="#0C447C">{</text>
+<text x="66" y="118" font-size="14" fill="#0C447C">"title": "カウントダウン",</text>
+<text x="66" y="142" font-size="14" fill="#0C447C">"date": "2027-02-01",</text>
+<text x="66" y="166" font-size="14" fill="#0C447C">"days": 57,</text>
+<text x="66" y="190" font-size="14" fill="#0C447C">"done": false</text>
+<text x="50" y="214" font-size="14" fill="#0C447C">}</text>
+<rect x="340" y="30" width="280" height="210" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="480" y="56" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">読み方</text>
+<rect x="355" y="70" width="250" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="480" y="92" text-anchor="middle" font-size="13" fill="#085041">「名前: 値」が組になる</text>
+<rect x="355" y="110" width="250" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="480" y="132" text-anchor="middle" font-size="13" fill="#085041">名前は " " で囲む</text>
+<rect x="355" y="150" width="250" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="480" y="172" text-anchor="middle" font-size="13" fill="#085041">組と組は , で区切る</text>
+<rect x="355" y="190" width="250" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="480" y="212" text-anchor="middle" font-size="13" fill="#085041">値＝文字・数・true/false</text>
+<line x1="306" y1="112" x2="352" y2="90" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="20" y="258" width="600" height="56" rx="6" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="281" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">書式を1か所でも破ると、機械は全体を読めない</text>
+<text x="320" y="301" text-anchor="middle" font-size="12" fill="#633806">よくある例：最後の組のあとの , ／ " の囲み忘れ ／ " が全角になる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

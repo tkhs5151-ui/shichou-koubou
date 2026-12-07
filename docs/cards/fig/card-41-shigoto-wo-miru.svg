@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">仕事を見て、困りごとを見つける</title>
+<desc id="d">上に、いつもどおりの仕事の4つの手順（紙に書く・表に写す・数え直す・提出する）が並び、写す所と数え直す所に「時間が消える所」の印が付く。下に、言われたこと（要望）と見て分かること（必要）が並び、作るのは必要のほうに当てる。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<text x="320" y="28" text-anchor="middle" font-size="14" fill="#444441" font-weight="bold">横で見る：いつもどおりにやってもらう</text>
+<rect x="30" y="45" width="125" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="92" y="71" text-anchor="middle" font-size="13" fill="#0C447C" font-weight="bold">紙に書く</text>
+<text x="92" y="92" text-anchor="middle" font-size="12" fill="#185FA5">いつもの手順</text>
+<rect x="183" y="45" width="125" height="60" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="245" y="71" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">表に写す</text>
+<text x="245" y="92" text-anchor="middle" font-size="12" fill="#633806">別の表から転記</text>
+<rect x="336" y="45" width="125" height="60" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="398" y="71" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">数え直す</text>
+<text x="398" y="92" text-anchor="middle" font-size="12" fill="#633806">合っているか確認</text>
+<rect x="489" y="45" width="125" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="551" y="71" text-anchor="middle" font-size="13" fill="#0C447C" font-weight="bold">提出する</text>
+<text x="551" y="92" text-anchor="middle" font-size="12" fill="#185FA5">いつもの手順</text>
+<line x1="157" y1="75" x2="180" y2="75" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="310" y1="75" x2="333" y2="75" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="463" y1="75" x2="486" y2="75" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<path d="M190,115 L190,125 L454,125 L454,115" fill="none" stroke="#BA7517" stroke-width="2"/>
+<text x="322" y="148" text-anchor="middle" font-size="13" fill="#633806" font-weight="bold">止まる・探す・写す＝時間が消える所</text>
+<text x="322" y="168" text-anchor="middle" font-size="12" fill="#5F5E5A">本人は「仕事のうち」と思って数えていない</text>
+<rect x="30" y="190" width="280" height="110" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="170" y="216" text-anchor="middle" font-size="14" fill="#0C447C" font-weight="bold">要望（言われたこと）</text>
+<text x="170" y="242" text-anchor="middle" font-size="13" fill="#0C447C">「出欠のアプリが欲しい」</text>
+<text x="170" y="264" text-anchor="middle" font-size="13" fill="#185FA5">＝答えの案</text>
+<text x="170" y="286" text-anchor="middle" font-size="12" fill="#185FA5">手がかりとして残す</text>
+<text x="320" y="252" text-anchor="middle" font-size="20" fill="#444441">≠</text>
+<rect x="330" y="190" width="280" height="110" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="470" y="216" text-anchor="middle" font-size="14" fill="#085041" font-weight="bold">必要（見て分かること）</text>
+<text x="470" y="242" text-anchor="middle" font-size="13" fill="#085041">「写し直しに毎回時間がかかる」</text>
+<text x="470" y="264" text-anchor="middle" font-size="13" fill="#0F6E56">＝本当の困りごと</text>
+<text x="470" y="286" text-anchor="middle" font-size="12" fill="#0F6E56">作るのはこちらに当てる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

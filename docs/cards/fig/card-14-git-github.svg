@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 364" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">git と GitHub：コミットとブランチ</title>
+<desc id="d">左の PC の中で、本番の main の線にコミット（その時点の写真）が並び、途中から下書きのブランチが分かれて、うまくいったら本番へ戻る。右の GitHub はその記録を預ける先。工房はボタンで直接 GitHub に作るので、PC に git は要らない。</desc>
+<rect x="0" y="0" width="640" height="364" fill="#ffffff"/>
+<rect x="20" y="40" width="400" height="260" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="220" y="70" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">PC の中（git）</text>
+<text x="220" y="92" text-anchor="middle" font-size="13" fill="#185FA5">リポジトリ＝アルバム1冊</text>
+<line x1="50" y1="220" x2="400" y2="220" stroke="#185FA5" stroke-width="3"/>
+<path d="M140,220 C170,220 170,160 200,160 L270,160 C300,160 300,220 330,220" fill="none" stroke="#185FA5" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="70" cy="220" r="10" fill="#185FA5"/>
+<circle cx="140" cy="220" r="10" fill="#185FA5"/>
+<circle cx="330" cy="220" r="10" fill="#185FA5"/>
+<circle cx="390" cy="220" r="10" fill="#185FA5"/>
+<circle cx="200" cy="160" r="10" fill="#ffffff" stroke="#185FA5" stroke-width="3"/>
+<circle cx="270" cy="160" r="10" fill="#ffffff" stroke="#185FA5" stroke-width="3"/>
+<text x="235" y="138" text-anchor="middle" font-size="12" fill="#0C447C">ブランチ（下書きのページ）</text>
+<text x="40" y="250" font-size="12" fill="#0C447C">main（本番）</text>
+<text x="340" y="250" text-anchor="middle" font-size="12" fill="#0C447C">うまくいったら本番へ</text>
+<circle cx="48" cy="276" r="6" fill="#185FA5"/>
+<text x="60" y="280" font-size="12" fill="#0C447C">＝コミット（その時点の写真＋一言）</text>
+<rect x="470" y="80" width="150" height="140" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="545" y="112" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">GitHub</text>
+<text x="545" y="136" text-anchor="middle" font-size="13" fill="#085041">預け先</text>
+<text x="545" y="156" text-anchor="middle" font-size="13" fill="#085041">（ネットの上）</text>
+<text x="545" y="184" text-anchor="middle" font-size="12" fill="#0F6E56">Public か</text>
+<text x="545" y="200" text-anchor="middle" font-size="12" fill="#0F6E56">Private を選ぶ</text>
+<line x1="426" y1="150" x2="464" y2="150" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="445" y="140" text-anchor="middle" font-size="12" fill="#444441">預ける</text>
+<text x="320" y="326" text-anchor="middle" font-size="12" fill="#5F5E5A">git＝道具の名前　GitHub＝預かるサービス</text>
+<text x="320" y="350" text-anchor="middle" font-size="12" fill="#5F5E5A">工房はボタンで直接 GitHub に作る（PC に git は要らない）</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

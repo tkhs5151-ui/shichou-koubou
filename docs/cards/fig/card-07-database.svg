@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">データベース</title>
+<desc id="d">講師の入力・室長の閲覧・別の PC からの頼みが、すべて受付係（サーバーの処理）を通って書類棚（データベース）に出し入れされる図。棚に直接は手を入れないので、何人が同時に頼んでも混ざらない。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<text x="95" y="26" text-anchor="middle" font-size="12" fill="#5F5E5A">頼む人（同時に何人でも）</text>
+<rect x="20" y="40" width="150" height="40" rx="6" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="95" y="65" text-anchor="middle" font-size="13" fill="#0C447C">講師が入力する</text>
+<rect x="20" y="105" width="150" height="40" rx="6" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="95" y="130" text-anchor="middle" font-size="13" fill="#0C447C">室長が見る</text>
+<rect x="20" y="170" width="150" height="40" rx="6" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="95" y="195" text-anchor="middle" font-size="13" fill="#0C447C">別の PC から開く</text>
+<line x1="172" y1="60" x2="226" y2="105" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="172" y1="125" x2="226" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="172" y1="190" x2="226" y2="145" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="230" y="60" width="160" height="130" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="310" y="92" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">受付係</text>
+<text x="310" y="114" text-anchor="middle" font-size="13" fill="#0F6E56">サーバーの処理</text>
+<rect x="245" y="128" width="130" height="48" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="310" y="148" text-anchor="middle" font-size="12" fill="#085041">見てよいかを</text>
+<text x="310" y="166" text-anchor="middle" font-size="12" fill="#085041">確かめて出し入れ</text>
+<line x1="392" y1="110" x2="446" y2="110" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="446" y1="150" x2="392" y2="150" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="420" y="102" text-anchor="middle" font-size="12" fill="#444441">しまう</text>
+<text x="420" y="168" text-anchor="middle" font-size="12" fill="#444441">出す</text>
+<rect x="450" y="40" width="170" height="190" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="535" y="68" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">書類棚</text>
+<text x="535" y="90" text-anchor="middle" font-size="13" fill="#0F6E56">データベース</text>
+<rect x="470" y="104" width="130" height="96" fill="#ffffff" stroke="#5DCAA5"/>
+<rect x="470" y="104" width="130" height="24" fill="#E1F5EE" stroke="#5DCAA5"/>
+<line x1="470" y1="152" x2="600" y2="152" stroke="#5DCAA5"/>
+<line x1="470" y1="176" x2="600" y2="176" stroke="#5DCAA5"/>
+<line x1="513" y1="104" x2="513" y2="200" stroke="#5DCAA5"/>
+<line x1="557" y1="104" x2="557" y2="200" stroke="#5DCAA5"/>
+<text x="535" y="218" text-anchor="middle" font-size="12" fill="#085041">表（行＝1件・列＝項目）</text>
+<text x="320" y="262" text-anchor="middle" font-size="13" fill="#444441">棚に直接は手を入れない。必ず受付を通す＝同時に頼んでも混ざらない</text>
+<text x="320" y="288" text-anchor="middle" font-size="12" fill="#5F5E5A">ブラウザの中の保存（card-06）は一人の引き出し、これはみんなの書類棚</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

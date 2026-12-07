@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">何人かで育てる：Issue・プルリクエスト・レビュー</title>
+<desc id="d">要望を Issue に書き、ブランチで直し、プルリクエストで直しを見せ、別の人がレビューする。よければ本番に取り込み（マージ）、だめなら直してもらう。</desc>
+<rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+<rect x="21" y="40" width="130" height="100" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="86" y="72" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">Issue</text>
+<text x="86" y="98" text-anchor="middle" font-size="12" fill="#185FA5">要望の張り紙</text>
+<text x="86" y="118" text-anchor="middle" font-size="12" fill="#185FA5">番号が付いて残る</text>
+<rect x="177" y="40" width="130" height="100" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="242" y="72" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">ブランチ</text>
+<text x="242" y="98" text-anchor="middle" font-size="12" fill="#185FA5">本番を壊さず</text>
+<text x="242" y="118" text-anchor="middle" font-size="12" fill="#185FA5">別の道で直す</text>
+<rect x="333" y="40" width="130" height="100" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="398" y="72" text-anchor="middle" font-size="15" fill="#0C447C" font-weight="bold">プルリクエスト</text>
+<text x="398" y="98" text-anchor="middle" font-size="12" fill="#185FA5">直しを見せる</text>
+<text x="398" y="118" text-anchor="middle" font-size="12" fill="#185FA5">申し出</text>
+<rect x="489" y="40" width="130" height="100" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="554" y="72" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">レビュー</text>
+<text x="554" y="98" text-anchor="middle" font-size="12" fill="#185FA5">別の人が読み</text>
+<text x="554" y="118" text-anchor="middle" font-size="12" fill="#185FA5">動かして確かめる</text>
+<line x1="153" y1="90" x2="173" y2="90" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="309" y1="90" x2="329" y2="90" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="90" x2="485" y2="90" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="142" x2="580" y2="214" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="588" y="184" text-anchor="start" font-size="12" fill="#444441">よければ</text>
+<rect x="439" y="218" width="180" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="529" y="248" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">本番に取り込む</text>
+<text x="529" y="272" text-anchor="middle" font-size="13" fill="#0F6E56">（マージ）</text>
+<path d="M520,142 V180 H242 V146" fill="none" stroke="#BA7517" stroke-width="2" marker-end="url(#b)"/>
+<text x="381" y="200" text-anchor="middle" font-size="12" fill="#633806">だめなら直してもらう</text>
+<text x="20" y="250" text-anchor="start" font-size="13" fill="#444441">本番を直接いじる人は少なく</text>
+<text x="20" y="274" text-anchor="start" font-size="13" fill="#444441">「できました」だけで取り込まない</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/></marker>
+</defs>
+</svg>

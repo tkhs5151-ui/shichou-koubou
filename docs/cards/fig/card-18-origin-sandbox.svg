@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">オリジンごとの部屋と囲い</title>
+<desc id="d">左のオリジン A では /app1/ と /app2/ が同じ保存の場所を読み合える。右のオリジン B は別の保存の場所を持ち、A からは開けない。下の黄色い枠は、iframe の囲い（sandbox）に入れると中は動くが外に触れないこと。</desc>
+<rect x="0" y="0" width="640" height="390" fill="#ffffff"/>
+<rect x="20" y="40" width="290" height="220" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="165" y="68" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">オリジン A</text>
+<text x="165" y="88" text-anchor="middle" font-size="12" fill="#185FA5">https://abc.github.io</text>
+<rect x="40" y="104" width="115" height="40" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="97" y="129" text-anchor="middle" font-size="13" fill="#0C447C">/app1/</text>
+<rect x="175" y="104" width="115" height="40" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="232" y="129" text-anchor="middle" font-size="13" fill="#0C447C">/app2/</text>
+<rect x="40" y="176" width="250" height="56" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="165" y="198" text-anchor="middle" font-size="13" fill="#0C447C">保存の場所（1つ）</text>
+<text x="165" y="218" text-anchor="middle" font-size="12" fill="#185FA5">どちらのページも読める</text>
+<line x1="97" y1="146" x2="97" y2="172" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="232" y1="146" x2="232" y2="172" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="40" width="290" height="220" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="475" y="68" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">オリジン B</text>
+<text x="475" y="88" text-anchor="middle" font-size="12" fill="#0F6E56">https://xyz.github.io</text>
+<rect x="350" y="104" width="250" height="40" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="475" y="129" text-anchor="middle" font-size="13" fill="#085041">/app3/</text>
+<rect x="350" y="176" width="250" height="56" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="475" y="198" text-anchor="middle" font-size="13" fill="#085041">保存の場所（別）</text>
+<text x="475" y="218" text-anchor="middle" font-size="12" fill="#0F6E56">A からは開けない</text>
+<line x1="475" y1="146" x2="475" y2="172" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="280" width="600" height="90" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="40" y="304" font-size="14" fill="#633806" font-weight="bold">囲い（iframe の sandbox）＝部屋番号のない小部屋</text>
+<text x="40" y="330" font-size="12" fill="#633806">中のプログラムは動くが、外のページには触れない</text>
+<text x="40" y="354" font-size="12" fill="#633806">許可を足すと囲いが外れる＝許可は最小のまま</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

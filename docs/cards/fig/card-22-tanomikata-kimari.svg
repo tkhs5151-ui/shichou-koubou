@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">頼み方と決まり</title>
+<desc id="d">左に3段の重なり（工房の決まり、室長の決まり、会話の続きと今回の頼みごと）があり、まとめて右の Claude に送られる。Claude は渡された文だけを手がかりに作り、書いていないことは想像で埋めることがある。</desc>
+<rect x="0" y="0" width="640" height="350" fill="#ffffff"/>
+<text x="320" y="32" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">決まりと頼みごとを分けて渡す</text>
+<rect x="20" y="52" width="360" height="62" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="200" y="78" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">工房の決まり</text>
+<text x="200" y="100" text-anchor="middle" font-size="12" fill="#085041">毎回かならず一緒に送る</text>
+<rect x="20" y="122" width="360" height="62" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="200" y="148" text-anchor="middle" font-size="15" fill="#085041" font-weight="bold">室長の決まり（壁の貼り紙）</text>
+<text x="200" y="170" text-anchor="middle" font-size="12" fill="#085041">HTML 1枚で・日本語で など</text>
+<rect x="20" y="192" width="360" height="62" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="200" y="218" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">会話の続き</text>
+<text x="200" y="240" text-anchor="middle" font-size="12" fill="#0C447C">今回の頼みごと（毎回変わる）</text>
+<line x1="386" y1="153" x2="452" y2="153" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="420" y="126" text-anchor="middle" font-size="12" fill="#444441">まとめて</text>
+<text x="420" y="142" text-anchor="middle" font-size="12" fill="#444441">送る</text>
+<rect x="460" y="82" width="160" height="142" rx="12" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="540" y="122" text-anchor="middle" font-size="18" fill="#444441" font-weight="bold">Claude</text>
+<text x="540" y="152" text-anchor="middle" font-size="13" fill="#444441">渡された文だけを</text>
+<text x="540" y="172" text-anchor="middle" font-size="13" fill="#444441">手がかりに作る</text>
+<rect x="20" y="272" width="600" height="60" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="320" y="296" text-anchor="middle" font-size="13" fill="#633806">書いていないことは想像で埋まる</text>
+<text x="320" y="318" text-anchor="middle" font-size="13" fill="#633806">決まりに「分からなければ聞いて」</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

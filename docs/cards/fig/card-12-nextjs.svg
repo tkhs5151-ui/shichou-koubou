@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Next.js：客席と厨房を1つのプロジェクトで</title>
+<desc id="d">1つの Next.js のプロジェクトの中に、左の客席（フォルダとその中の page のファイルで URL が決まるページ）と、右の厨房（合言葉やデータベースを扱うサーバー側の処理）が並ぶ。下で、ビルドして配れる形にまとめる。</desc>
+<rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+<rect x="10" y="30" width="620" height="250" rx="14" fill="#ffffff" stroke="#5F5E5A" stroke-dasharray="6 4"/>
+<text x="320" y="54" text-anchor="middle" font-size="16" fill="#444441" font-weight="bold">Next.js の1つのプロジェクト</text>
+<rect x="30" y="66" width="280" height="196" rx="12" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="170" y="94" text-anchor="middle" font-size="18" fill="#0C447C" font-weight="bold">客席（ページ）</text>
+<rect x="50" y="108" width="240" height="44" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="170" y="126" text-anchor="middle" font-size="13" fill="#0C447C">about フォルダと中の page の</text>
+<text x="170" y="144" text-anchor="middle" font-size="13" fill="#0C447C">ファイルで /about になる</text>
+<rect x="50" y="160" width="240" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="170" y="182" text-anchor="middle" font-size="13" fill="#0C447C">画面は React の部品で作る</text>
+<rect x="50" y="202" width="240" height="34" rx="6" fill="#ffffff" stroke="#85B7EB"/>
+<text x="170" y="224" text-anchor="middle" font-size="13" fill="#0C447C">ブラウザに届いて動く</text>
+<rect x="330" y="66" width="280" height="196" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="470" y="94" text-anchor="middle" font-size="18" fill="#085041" font-weight="bold">厨房（サーバー側）</text>
+<rect x="350" y="108" width="240" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="470" y="130" text-anchor="middle" font-size="13" fill="#085041">合言葉を使う処理</text>
+<rect x="350" y="150" width="240" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="470" y="172" text-anchor="middle" font-size="13" fill="#085041">データベースとのやりとり</text>
+<rect x="350" y="192" width="240" height="34" rx="6" fill="#ffffff" stroke="#5DCAA5"/>
+<text x="470" y="214" text-anchor="middle" font-size="13" fill="#085041">ブラウザには見せない</text>
+<line x1="320" y1="282" x2="320" y2="298" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="334" y="296" font-size="12" fill="#5F5E5A">公開の前に毎回</text>
+<rect x="190" y="302" width="260" height="30" rx="6" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="320" y="322" text-anchor="middle" font-size="13" fill="#444441">ビルド：配れる形にまとめる</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

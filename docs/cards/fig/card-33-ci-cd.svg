@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">CI と CD</title>
+<desc id="d">ファイルを上げると、CI（検品の係）が決めた確かめを自動で走らせ、緑なら CD（出荷の係）が自動で公開の場所に出す。赤なら止めて知らせる。</desc>
+<rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+<text x="320" y="44" text-anchor="middle" font-size="17" fill="#444441" font-weight="bold">上げるたびに、機械が確かめて出す</text>
+<rect x="21" y="80" width="130" height="90" rx="10" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="86" y="110" text-anchor="middle" font-size="16" fill="#444441" font-weight="bold">上げる</text>
+<text x="86" y="134" text-anchor="middle" font-size="12" fill="#5F5E5A">ファイルを</text>
+<text x="86" y="152" text-anchor="middle" font-size="12" fill="#5F5E5A">GitHub へ</text>
+<rect x="177" y="80" width="130" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="242" y="110" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">CI＝検品</text>
+<text x="242" y="134" text-anchor="middle" font-size="12" fill="#185FA5">決めた確かめを</text>
+<text x="242" y="152" text-anchor="middle" font-size="12" fill="#185FA5">自動で走らせる</text>
+<rect x="333" y="80" width="130" height="90" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="398" y="110" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">CD＝出荷</text>
+<text x="398" y="134" text-anchor="middle" font-size="12" fill="#0F6E56">通った版だけ</text>
+<text x="398" y="152" text-anchor="middle" font-size="12" fill="#0F6E56">自動で公開</text>
+<rect x="489" y="80" width="130" height="90" rx="10" fill="#ffffff" stroke="#0F6E56"/>
+<text x="554" y="110" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">公開の場所</text>
+<text x="554" y="134" text-anchor="middle" font-size="12" fill="#0F6E56">みんなが使う</text>
+<text x="554" y="152" text-anchor="middle" font-size="12" fill="#0F6E56">新しい版</text>
+<line x1="153" y1="125" x2="173" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="309" y1="125" x2="329" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="125" x2="485" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="72" text-anchor="middle" font-size="12" fill="#085041" font-weight="bold">緑</text>
+<line x1="242" y1="172" x2="242" y2="214" stroke="#BA7517" stroke-width="2" marker-end="url(#b)"/>
+<text x="250" y="198" text-anchor="start" font-size="12" fill="#633806" font-weight="bold">赤</text>
+<rect x="142" y="218" width="200" height="44" rx="8" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="242" y="245" text-anchor="middle" font-size="13" fill="#633806">止めて知らせる</text>
+<text x="490" y="236" text-anchor="middle" font-size="12" fill="#5F5E5A">何を確かめるかは</text>
+<text x="490" y="254" text-anchor="middle" font-size="12" fill="#5F5E5A">人が決める</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/></marker>
+</defs>
+</svg>

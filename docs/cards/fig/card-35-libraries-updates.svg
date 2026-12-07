@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">借りた部品（ライブラリ）と更新</title>
+<desc id="d">部品を選ぶ、アプリに入れて使う、あとから穴（弱点）が見つかる、直った版に取り替える、の順に進み、取り替えたあとも同じことをくり返す。取り替えるのは使う側。</desc>
+<rect x="0" y="0" width="640" height="280" fill="#ffffff"/>
+<text x="320" y="40" text-anchor="middle" font-size="17" fill="#444441" font-weight="bold">借りた部品は、借りたあとも見る</text>
+<rect x="21" y="70" width="130" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="86" y="100" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">選ぶ</text>
+<text x="86" y="124" text-anchor="middle" font-size="12" fill="#185FA5">使う人は多いか</text>
+<text x="86" y="142" text-anchor="middle" font-size="12" fill="#185FA5">最近も直されたか</text>
+<rect x="177" y="70" width="130" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="242" y="100" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">借りて使う</text>
+<text x="242" y="124" text-anchor="middle" font-size="12" fill="#185FA5">自分のアプリに</text>
+<text x="242" y="142" text-anchor="middle" font-size="12" fill="#185FA5">部品を入れる</text>
+<rect x="333" y="70" width="130" height="90" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="398" y="100" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">穴が見つかる</text>
+<text x="398" y="124" text-anchor="middle" font-size="12" fill="#633806">あとから弱点が</text>
+<text x="398" y="142" text-anchor="middle" font-size="12" fill="#633806">分かることがある</text>
+<rect x="489" y="70" width="130" height="90" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="554" y="100" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">更新する</text>
+<text x="554" y="124" text-anchor="middle" font-size="12" fill="#0F6E56">直った版に</text>
+<text x="554" y="142" text-anchor="middle" font-size="12" fill="#0F6E56">取り替える</text>
+<line x1="153" y1="115" x2="173" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="309" y1="115" x2="329" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="115" x2="485" y2="115" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<path d="M554,162 V205 H242 V166" fill="none" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<text x="398" y="230" text-anchor="middle" font-size="13" fill="#444441">取り替えるのは使う側</text>
+<text x="398" y="252" text-anchor="middle" font-size="12" fill="#5F5E5A">（ずっとくり返す）</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker></defs>
+</svg>

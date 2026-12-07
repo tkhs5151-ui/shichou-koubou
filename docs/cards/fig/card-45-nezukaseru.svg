@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="'Yu Gothic UI','Meiryo',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">根付かせる（説明・付き添い・引き継ぎ）</title>
+<desc id="d">作って渡したあとの4つの段を左から右へ並べた図。説明、最初の1週間の付き添い、使われなくなったら理由を聞く、引き継ぎ。理由を聞いたら直すかやめるかを決めて付き添いへ戻る矢印がある。下に工房での当てはめ。</desc>
+<rect x="0" y="0" width="640" height="310" fill="#ffffff"/>
+<text x="320" y="30" text-anchor="middle" font-size="14" fill="#444441">作って渡したあとの4つ（渡しただけでは残らない）</text>
+<rect x="15" y="50" width="140" height="150" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="85" y="80" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">説明</text>
+<text x="85" y="112" text-anchor="middle" font-size="12" fill="#0C447C">いつもの仕事で</text>
+<text x="85" y="130" text-anchor="middle" font-size="12" fill="#0C447C">1回一緒にやる</text>
+<text x="85" y="160" text-anchor="middle" font-size="12" fill="#185FA5">紙の手順は</text>
+<text x="85" y="178" text-anchor="middle" font-size="12" fill="#185FA5">見返す用</text>
+<rect x="170" y="50" width="140" height="150" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="240" y="80" text-anchor="middle" font-size="16" fill="#0C447C" font-weight="bold">付き添い</text>
+<text x="240" y="112" text-anchor="middle" font-size="12" fill="#0C447C">最初の1週間</text>
+<text x="240" y="130" text-anchor="middle" font-size="12" fill="#0C447C">こちらから聞く</text>
+<text x="240" y="160" text-anchor="middle" font-size="12" fill="#185FA5">どこで止まった？</text>
+<text x="240" y="178" text-anchor="middle" font-size="12" fill="#185FA5">何を作った？</text>
+<rect x="325" y="50" width="140" height="150" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+<text x="395" y="80" text-anchor="middle" font-size="16" fill="#633806" font-weight="bold">理由を聞く</text>
+<text x="395" y="112" text-anchor="middle" font-size="12" fill="#633806">使われなくなったら</text>
+<text x="395" y="130" text-anchor="middle" font-size="12" fill="#633806">止まった場面を</text>
+<text x="395" y="148" text-anchor="middle" font-size="12" fill="#633806">一緒に思い出す</text>
+<text x="395" y="178" text-anchor="middle" font-size="12" fill="#BA7517">責めない</text>
+<rect x="480" y="50" width="140" height="150" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="550" y="80" text-anchor="middle" font-size="16" fill="#085041" font-weight="bold">引き継ぎ</text>
+<text x="550" y="112" text-anchor="middle" font-size="12" fill="#085041">直し方・置き場</text>
+<text x="550" y="130" text-anchor="middle" font-size="12" fill="#085041">連絡先・やめ方</text>
+<text x="550" y="160" text-anchor="middle" font-size="12" fill="#0F6E56">1人に頼らない</text>
+<text x="550" y="178" text-anchor="middle" font-size="12" fill="#0F6E56">合言葉の値は書かない</text>
+<line x1="155" y1="125" x2="168" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="310" y1="125" x2="323" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="125" x2="478" y2="125" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+<path d="M395,202 Q318,248 242,204" fill="none" stroke="#BA7517" stroke-width="2" marker-end="url(#b)"/>
+<text x="318" y="252" text-anchor="middle" font-size="12" fill="#633806">直すか・やめるかを決めて戻る</text>
+<rect x="20" y="266" width="600" height="32" rx="6" fill="#ffffff" stroke="#5F5E5A"/>
+<text x="320" y="287" text-anchor="middle" font-size="12" fill="#444441">工房では：渡した日に1本目を一緒に通す → 1週間は声をかける</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#BA7517"/></marker>
+</defs>
+</svg>
