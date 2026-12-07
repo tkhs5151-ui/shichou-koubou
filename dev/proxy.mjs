@@ -49,10 +49,36 @@ catch(e){document.getElementById('s').textContent='この画面では保存で�
 
 // KOUBOU_MOCK=1 で stream なしのとき（「API に直接投げる」画面）：決まった JSON を返す。
 function mockJson(res, body) {
-  const user = String((body.messages && body.messages[0] && body.messages[0].content) || "");
+  const c0 = (body.messages && body.messages[0] && body.messages[0].content) || "";
+  const user = typeof c0 === "string" ? c0 : c0.filter(b => b.type === "text").map(b => b.text).join("");
   const system = String(body.system || "");
+  const send = (json) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(json)); };
+  const base = (content, stop, usage) => ({ id: "msg_mock", type: "message", role: "assistant", model: body.model, content, stop_reason: stop, stop_sequence: null, usage });
+  // ウェブの道具つき：1回目は検索して pause_turn、2回目でページを読み、出典つきで答える
+  if (Array.isArray(body.tools) && body.tools.length) {
+    if (body.messages.length === 1) {
+      return send(base([
+        { type: "server_tool_use", id: "srvtoolu_m1", name: "web_search", input: { query: "（模擬）検索の言葉" } },
+        { type: "web_search_tool_result", tool_use_id: "srvtoolu_m1", content: [
+          { type: "web_search_result", url: "https://example.com/a", title: "（模擬）ページA", encrypted_content: "x".repeat(500), page_age: "2026-12-01" },
+          { type: "web_search_result", url: "https://example.org/b", title: "（模擬）ページB", encrypted_content: "y".repeat(500) },
+        ] },
+      ], "pause_turn", { input_tokens: 3000, output_tokens: 80, server_tool_use: { web_search_requests: 1 } }));
+    }
+    return send(base([
+      { type: "server_tool_use", id: "srvtoolu_m2", name: "web_fetch", input: { url: "https://example.com/a" } },
+      { type: "web_fetch_tool_result", tool_use_id: "srvtoolu_m2", content: { type: "web_fetch_result", url: "https://example.com/a", content: { type: "document", title: "（模擬）ページA", source: { type: "text", media_type: "text/plain", data: "z".repeat(300) } } } },
+      { type: "text", text: "（模擬）調べた結果です。" },
+      { type: "text", text: "日程は○月○日です。", citations: [{ type: "web_search_result_location", url: "https://example.com/a", title: "（模擬）ページA", cited_text: "…", encrypted_index: "e".repeat(200) }] },
+    ], "end_turn", { input_tokens: 5000, output_tokens: 300, server_tool_use: { web_search_requests: 0, web_fetch_requests: 1 } }));
+  }
+  if (typeof c0 !== "string") {
+    const imgs = c0.filter(b => b.type === "image").length, docs = c0.filter(b => b.type === "document").length;
+    return send(base([{ type: "text", text: "（模擬）画像を " + imgs + " 枚・PDF を " + docs + " つ受け取りました。\n\n| 項目 | 値 |\n|---|---|\n| 例 | 123 |" }],
+      "end_turn", { input_tokens: 1500 * (imgs + docs) + 50, output_tokens: 200 }));
+  }
   let text;
-  if (system.includes("分ける係")) text = JSON.stringify(["（模擬）その1の頼み", "（模擬）その2の頼み", "（模擬）その3の頼み"]);
+  if (system.includes("分ける係"))text = JSON.stringify(["（模擬）その1の頼み", "（模擬）その2の頼み", "（模擬）その3の頼み"]);
   else if (system.includes("確認係")) text = "（模擬の確認）\n- 見つかりませんでした";
   else if (/SVG|図/.test(user)) text = "（模擬）図と表です。\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\"><rect x=\"10\" y=\"60\" width=\"40\" height=\"50\" fill=\"#c0582b\"/><rect x=\"80\" y=\"30\" width=\"40\" height=\"80\" fill=\"#2e7d4f\"/><rect x=\"150\" y=\"10\" width=\"40\" height=\"100\" fill=\"#3b6db3\"/><image href=\"https://example.com/x.png\" width=\"10\" height=\"10\"/></svg>\n```\n\n```csv\n月,人数\n10月,12\n11月,18\n12月,25\n```";
   else text = "（模擬の返事・" + (body.model || "") + "）" + (system ?"［決まり：" + system.slice(0, 20) + "…］" : "") + "\n" + user.slice(0, 60);
@@ -78,6 +104,20 @@ const server = http.createServer(async (req, res) => {
       for await (const c of req) chunks.push(c);
       let body = {};
       try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch {}
+      // 「断られる試し」を含むと refusal を返す（断られたときの画面の確かめ用）
+      if (JSON.stringify(body.messages || []).includes("断られる試し")) {
+        if (body.stream) {
+          const ev = (type, data) => `event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`;
+          res.writeHead(200, { "content-type": "text/event-stream" });
+          res.end(ev("message_start", { message: { usage: { input_tokens: 50, output_tokens: 1 } } }) +
+            ev("message_delta", { delta: { stop_reason: "refusal" }, usage: { output_tokens: 5 } }) + ev("message_stop", {}));
+        } else {
+          res.writeHead(200, { "content-type": "application/json" });
+          res.end(JSON.stringify({ id: "msg_mock", type: "message", role: "assistant", model: body.model, content: [], stop_reason: "refusal",
+            stop_details: { type: "refusal", category: null, explanation: null }, usage: { input_tokens: 50, output_tokens: 5 } }));
+        }
+        return;
+      }
       if (body.stream) mockStream(res);
       else setTimeout(() => mockJson(res, body), 400 + Math.floor(Math.random() * 1200));
       return;

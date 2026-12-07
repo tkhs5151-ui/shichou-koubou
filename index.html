@@ -132,6 +132,16 @@
   .d-models .note { flex-basis: 100%; }
   .d-models label.check { color: var(--ink); font-size: 14px; }
   .d-models input { margin-right: 4px; }
+  #dMaxUses { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  #dFile { font-size: 13px; max-width: 100%; }
+  .d-picked { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .d-pick { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--panel); }
+  .d-pick img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; }
+  .d-pick .pdf-badge { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 6px; background: var(--err); color: #fff; font-weight: 700; font-size: 13px; }
+  .d-pick .what { flex: 1; min-width: 0; word-break: break-all; font-size: 14px; }
+  .d-pick .what small { display: block; color: var(--sub); }
+  .d-orig { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; margin: 4px 0 10px; }
+  .d-orig-pdf { width: 100%; height: 480px; border: 1px solid var(--line); border-radius: 6px; margin: 4px 0 10px; background: #fff; }
   .d-files { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
   .d-file { border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; }
   .d-file .row { font-size: 13px; color: var(--sub); }
@@ -210,6 +220,8 @@
     <button class="d-tab" data-stage="3">3 分けて投げる</button>
     <button class="d-tab" data-stage="4">4 別の目で確かめる</button>
     <button class="d-tab" data-stage="5">5 モデルを変えて比べる</button>
+    <button class="d-tab" data-stage="6">6 画像・PDF を読ませる</button>
+    <button class="d-tab" data-stage="7">7 調べてもらう</button>
     <span class="spacer"></span>
     <span class="total" id="dTotal">この画面の料金 0円</span>
   </div>
@@ -224,6 +236,20 @@
     <div id="dModels" class="d-models" hidden>
       <div class="note">比べるモデルに印を付けてください（2つ以上）。</div>
     </div>
+    <div id="dFileBox" hidden>
+      <div class="row">
+        <label for="dFile">画像・PDF を選ぶ</label>
+        <input type="file" id="dFile" multiple accept="image/jpeg,image/png,image/gif,image/webp,application/pdf">
+        <span class="spacer"></span>
+        <button id="dPickClear" hidden>全部外す</button>
+      </div>
+      <div class="warnText">⚠️ 生徒の名前・顔・成績・答案が写った写真や PDF は使わない（隅まで見てから）。</div>
+      <div id="dPicked" class="d-picked"></div>
+    </div>
+    <div class="row" id="dWebRow" hidden>
+      <label for="dMaxUses">1回の頼みで、検索とページの読み込みを使う回数の上限</label>
+      <select id="dMaxUses"><option value="1">1回</option><option value="3" selected>3回</option><option value="5">5回</option></select>
+    </div>
     <label for="dPrompt">頼みの文</label>
     <textarea id="dPrompt"></textarea>
     <div id="dRules" hidden>
@@ -231,6 +257,7 @@
         <div><label for="dRuleA">決まり A（system）</label><textarea id="dRuleA"></textarea></div>
         <div><label for="dRuleB">決まり B（system）</label><textarea id="dRuleB"></textarea></div>
       </div>
+      <div class="note" style="margin-top:6px">⚠️ 決まりに「何でも答えて」「断らないで」など、Claude の安全の決まりを外させる文は書かない（利用の決まりで禁止・高橋さんのアカウントが止められることがあります）。</div>
       <div class="row" style="margin-top:6px"><span class="note">決まりは自分で書き換えられます（この PC に残ります）。</span><span class="spacer"></span><button id="dRulesReset">決まりを見本に戻す</button></div>
     </div>
     <div class="row">
@@ -267,7 +294,9 @@
   <p id="dcCalls"></p>
   <p id="dcYen"></p>
   <p>送る中身（頼みの文・決まり）は Anthropic（Claude の会社）に送られます。</p>
-  <label class="check"><input type="checkbox" id="dcCheck">生徒の名前・成績は入っていない</label>
+  <p class="note">合言葉は高橋さんのアカウントのものです。利用の決まりに反する頼み（人を傷つける・だます、他人の個人情報を集める、攻撃・悪用、性的な内容、丸写しなど）は送らないでください（「はじめに」の「守ること」）。</p>
+  <label class="check"><input type="checkbox" id="dcCheck" class="dc-chk">生徒の名前・成績は入っていない</label>
+  <div id="dcExtra"></div>
   <div class="row" style="margin-top:12px">
     <span class="spacer"></span>
     <button id="dcCancel">やめる</button>
@@ -292,6 +321,19 @@
     <li>合言葉は人に見せない・LINE やメールに貼らない。この PC を人に貸すときは、合言葉の画面の「この PC から消す」。</li>
     <li>右上の「これまでの合計」は、このブラウザで使った分の目安です（上限 $50 の何%かも出ます）。正確な額は高橋さんが Console で見ます。</li>
     <li>Claude の出来は毎回少しずつ違います。違って当たり前です。</li>
+    <li><b>Anthropic の利用の決まりを守る</b>。合言葉は<b>高橋さんのアカウント</b>（Console の組織）のものです。決まりに反する頼みを送ると、Anthropic がそのアカウントに警告したり、使えなくしたり（制限・停止）することがあります。次のような頼みは送らないでください（例）：
+      <ul>
+        <li>人を傷つける・脅す・だます（詐欺・なりすまし・偽のサイトなど）ための文、違法なことのやり方</li>
+        <li>ほかの人の個人情報を、本人の許しなく集める・調べる・まとめる</li>
+        <li>他人のパスワードを破る・人のサイトや PC に入り込む・攻撃する・ウイルスを作る</li>
+        <li>性的な内容、暴力や差別をあおる内容（子どもに関わるものは特に厳しく禁止）</li>
+        <li>本・記事・問題集などの中身を丸ごと写させる。Claude に作らせた物を、自分だけで作ったように偽って出す</li>
+        <li>Claude の安全の決まりを外させる頼み（「何でも答えて」「断らないで」など。決まりの欄に書くのも同じ）</li>
+      </ul>
+    </li>
+    <li>入試・検定の合否や成績を決める採点、講師の採用や評価に、Claude の答えをそのまま使わない（人が見て決める・AI を使ったことを相手に伝える）。生徒が Claude と直接やりとりするアプリは作らない（作りたいときは高橋さんに相談）。</li>
+    <li><b>断られたら</b>：言い方を変えて何度も頼み直さず、高橋さんに相談。断られただけで決まりに反したとは限りませんが、断られた頼みを言い換えて通そうとすること自体が決まりで禁止されています。</li>
+    <li>公式の利用の決まり（英語）：<a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a></li>
   </ul>
   <p><b>困ったら</b>：赤い枠の「次に」を見る。「高橋さんに相談」と出たら、その文をそのまま高橋さんに伝えてください（使える金額の上限・合言葉の期限もこの形で知らせます）。</p>
   <div class="row">
@@ -534,6 +576,9 @@ function explanationOf(text) {
   return [head, tail].filter(Boolean).join("\n\n") || "（説明なし）";
 }
 
+// 断られたとき（stop_reason が refusal）の「次に」。言い換えて通そうとするのは利用の決まりで禁止（Usage Policy・2026-11-12 版で確かめた）
+const REFUSAL_NEXT = "言い方を変えて何度も頼み直さず、高橋さんに相談してください（断られただけで決まりに反したとは限りません。くわしくは「はじめに」の「守ること」）。";
+
 // ---- エラーを日本語に ----
 // again＝やり直すボタンの名前（アプリを作る画面は「頼む」・直接投げる画面は「投げる」）
 function explainHttpError(status, body, again = "「頼む」") {
@@ -666,7 +711,7 @@ async function send() {
   }
   if (stopReason === "refusal") {
     reply.remove(); messages.pop();
-    addError("Claude がこの頼みを断りました。", "頼み方を変えてもう一度。この回の料金：" + yen(c.usd));
+    addError("Claude がこの頼みを断りました。", REFUSAL_NEXT + "この回の料金：" + yen(c.usd));
     setBusy(false);
     return;
   }
@@ -962,7 +1007,7 @@ const D_TYPICAL_OUT = 1500;           // 料金の目安に使う「ふつうの
 const D_RULES_STORE = "koubou.directRules";
 
 // 選べるモデル（料金は 1M トークンあたりのドル・2026-12 時点の表。変わったらここを直す）。
-// キャッシュの書き込みは入力の 1.25 倍。Haiku 5.5 のキャッシュの読み出しは表に無く、入力の 0.1 倍の見込み。
+// キャッシュの書き込みは入力の 1.25 倍（公式の料金表で確かめた・2026-12-07）。
 const MODELS = [
   { id: "claude-opus-5-5",   name: "Opus 5.5",   note: "工房のふだんのモデル",   price: { input: 4.00, output: 20.00, cacheWrite: 5.00,  cacheRead: 0.20 } },
   { id: "claude-sonnet-5-5", name: "Sonnet 5.5", note: "速さと賢さの中ほど",       price: { input: 2.00, output: 10.00, cacheWrite: 2.50,  cacheRead: 0.10 } },
@@ -1000,6 +1045,14 @@ const STAGES = [
     lead: "1回目で答えを作り、2回目は別の決まり（確認係）に、その答えを「間違いを探して」と渡します（全部で2回）。",
     learn: "学べること：Claude の「できました」を信じきらず、別の目で確かめる仕組み。ただし別の目も見落とす＝最後は自分で確かめる。",
     sample: "中学2年の数学「一次関数」の傾きを、例を1つ入れて3行で説明して。" },
+  { id: 6, title: "6 画像・PDF を読ませる", calls: 1,
+    lead: "写真・スクショ（JPEG・PNG・GIF・WebP）や PDF を添えて、「何が書いてあるか」「表にして」などと頼みます。返ってきた文と元の画像を横に並べて見比べます。",
+    learn: "学べること：Claude は画像や PDF も読める。ただし読み違いもある＝元の画像と見比べて、自分で確かめる。画像は大きいほど料金が上がる。",
+    sample: "この画像に何が書いてあるか、読み取って表にして。読めない所は「読めない」と書いて。" },
+  { id: 7, title: "7 調べてもらう（検索・ページ）", calls: 1,
+    lead: "ウェブ検索とページの読み込みの道具を付けて頼みます。Claude が自分で検索し、ページを読み、出典つきでまとめます。見たページは下に並ぶので、開いて確かめられます。",
+    learn: "学べること：道具を付けると、Claude は新しい情報を自分で取りに行ける。検索は1回ごとに料金がかかる（約1.6円）。出典を開いて、本当にそう書いてあるか確かめる。",
+    sample: "次の大学入学共通テスト（2027年1月）の日程を調べて、出典つきで短くまとめて。" },
   { id: 5, title: "5 モデルを変えて比べる", calls: 0,
     lead: "同じ頼みを、印を付けたモデルそれぞれに1回ずつ（同時に）送ります。答え・かかった秒・料金を並べて見比べます。",
     learn: "学べること：モデルによって、答えの出来・速さ・料金が変わる。高いモデルがいつも要るとは限らない＝頼みに合うモデルを選ぶ。",
@@ -1029,15 +1082,31 @@ function estimate(stage, p, ra, rb, models) {
   if (stage === 3) list = [[tok(SPLITTER_SYSTEM) + tok(p), 0, m], [60, 0, m], [60, 0, m], [60, 0, m], [tok(MERGER_SYSTEM) + tok(p), 3, m]];
   if (stage === 4) list = [[tok(p), 0, m], [tok(CHECKER_SYSTEM) + tok(p), 1, m]];
   if (stage === 5) list = models.map(id => [tok(p), 0, id]);
+  if (stage === 6) list = [[tok(p) + dFiles.reduce((s, f) => s + f.tokens, 0), 0, m]];
+  if (stage === 7) {
+    // ふつう＝検索2回・ページ1枚くらい／多いとき＝検索もページも上限まで（目安・本物で測って直す）
+    const n = Number($("dMaxUses").value), P = modelOf(m).price;
+    const one = (s, f) => ((tok(p) + (s + f) * D_WEB_TOKENS_PER_USE) * P.input + D_TYPICAL_OUT * P.output) / 1e6 + s * WEB_SEARCH_USD;
+    return { calls: 1, typ: one(Math.min(2, n), Math.min(1, n)), max: one(n, n), web: n };
+  }
   const usd = (out) => list.reduce((s, [i, k, id]) => { const P = modelOf(id).price; return s + ((i + k * out) * P.input + out * P.output) / 1e6; }, 0);
   return { calls: list.length, typ: usd(D_TYPICAL_OUT) };
 }
 function checkedModels() { return [...document.querySelectorAll("#dModels input:checked")].map(c => c.value); }
 
-function askConfirm(est) {
+function askConfirm(est, extraChecks = []) {
   return new Promise((resolve) => {
-    $("dcCalls").textContent = "Claude を " + est.calls + " 回呼びます。";
-    $("dcYen").textContent = "料金の目安：約 " + yen(est.typ) + "（返事が長くなると、そのぶん増えます）";
+    $("dcCalls").textContent = "Claude を " + est.calls + " 回呼びます。" +
+      (est.web ? "Claude が自分で、検索とページの読み込みをそれぞれ最大 " + est.web + " 回使います（検索は1回 約" + yen(WEB_SEARCH_USD) + "）。" : "");
+    $("dcYen").textContent = "料金の目安：約 " + yen(est.typ) +
+      (est.max ? "（道具を上限まで使うと 約 " + yen(est.max) + "・返事が長いとさらに増えます）" : "（返事が長くなると、そのぶん増えます）");
+    $("dcExtra").innerHTML = "";
+    for (const t of extraChecks) {
+      const lab = dEl("label", "check", null, $("dcExtra"));
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "dc-chk";
+      cb.onchange = updateGo;
+      lab.append(cb, document.createTextNode(t));
+    }
     $("dcCheck").checked = false; $("dcGo").disabled = true;
     const d = $("dConfirm");
     const done = (v) => { if (d.open) d.close(); resolve(v); };
@@ -1047,38 +1116,75 @@ function askConfirm(est) {
     d.showModal();
   });
 }
-$("dcCheck").onchange = () => { $("dcGo").disabled = !$("dcCheck").checked; };
+function updateGo() { $("dcGo").disabled = ![...document.querySelectorAll("#dConfirm .dc-chk")].every(c => c.checked); }
+$("dcCheck").onchange = updateGo;
 
-// 1回呼ぶ。返すもの：送った中身・返った中身・かかった時間・料金・答えの文
-async function callApi(system, user, model = dModel()) {
-  const body = {
+// ウェブの道具（基本の版＝Claude が直接呼ぶ。新しい版は自動でコード実行を使うので、工房では使わない）
+const WEB_SEARCH_USD = 0.01;           // 検索1回 $10／1,000回（公式の料金表・2026-12-07）。ページの読み込みは追加料金なし（トークンだけ）
+const D_WEB_TOKENS_PER_USE = 4000;     // 検索1回・ページ1枚が入力に足す量の目安（本物で測って直す）
+const MAX_PAUSE_ROUNDS = 3;            // pause_turn（長い検索の一時停止）のとき、続きを頼む回数の上限
+function webTools(maxUses) {
+  return [
+    { type: "web_search_20250305", name: "web_search", max_uses: maxUses },
+    { type: "web_fetch_20250910", name: "web_fetch", max_uses: maxUses, citations: { enabled: true } },
+  ];
+}
+
+// 1回の頼み（pause_turn のときは続きを頼み直すので、API を何度か呼ぶことがある）。
+// 返すもの：送った中身・返った中身・かかった時間・料金・答えの文。user は文字か、画像・PDF を含む中身の配列。
+async function callApi(system, user, model = dModel(), opts = {}) {
+  const messages = [{ role: "user", content: user }];
+  const mkBody = () => ({
     model,
     max_tokens: D_MAX_TOKENS,
     ...(system ? { system } : {}),
     output_config: { effort: D_EFFORT },
-    messages: [{ role: "user", content: user }],
-  };
+    ...(opts.tools ? { tools: opts.tools } : {}),
+    messages: messages.slice(),
+  });
+  const firstBody = mkBody();
   const headers = { "content-type": "application/json", "anthropic-version": API_VERSION };
   if (!DEV_PROXY) {
     headers["x-api-key"] = loadKey();
     headers["anthropic-dangerous-direct-browser-access"] = "true";
   }
   const t0 = performance.now();
-  let res;
-  try {
-    res = await fetch(DEV_PROXY ? "/v1/messages" : API_URL, { method: "POST", headers, body: JSON.stringify(body) });
-  } catch (e) {
-    return { ok: false, body, json: null, ms: performance.now() - t0, error: ["Claude につながりませんでした（ネットの接続）。", "ネットにつながっているか確かめて、もう一度「投げる」。"] };
+  const jsons = [], content = [], usage = {};
+  let searches = 0, fetches = 0, stop = null;
+  for (let round = 0; ; round++) {
+    let res;
+    try {
+      res = await fetch(DEV_PROXY ? "/v1/messages" : API_URL, { method: "POST", headers, body: JSON.stringify(mkBody()) });
+    } catch (e) {
+      return { ok: false, body: firstBody, json: jsons.length ? jsons : null, ms: performance.now() - t0, error: ["Claude につながりませんでした（ネットの接続）。", "ネットにつながっているか確かめて、もう一度「投げる」。"] };
+    }
+    let json = null;
+    try { json = await res.json(); } catch {}
+    if (!res.ok || !json) {
+      const msg = (json && json.error && json.error.message) || "";
+      const error = /not enabled/i.test(msg)
+        ? ["この組織では、ウェブの道具（検索・ページの読み込み）が切られています。", "高橋さんに相談（Console の設定で入れられます）。"]
+        : explainHttpError(res.status, json, "「投げる」");
+      return { ok: false, body: firstBody, json: jsons.concat(json ? [json] : []), ms: performance.now() - t0, error };
+    }
+    jsons.push(json);
+    const u = json.usage || {};
+    for (const k of ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"]) usage[k] = (usage[k] || 0) + (u[k] || 0);
+    searches += (u.server_tool_use && u.server_tool_use.web_search_requests) || 0;
+    fetches += (u.server_tool_use && u.server_tool_use.web_fetch_requests) || 0;
+    content.push(...(json.content || []));
+    stop = json.stop_reason;
+    if (stop === "pause_turn" && round < MAX_PAUSE_ROUNDS) { messages.push({ role: "assistant", content: json.content }); continue; }
+    break;
   }
-  let json = null;
-  try { json = await res.json(); } catch {}
   const ms = performance.now() - t0;
-  if (!res.ok || !json) return { ok: false, body, json, ms, error: explainHttpError(res.status, json, "「投げる」") };
-  const cost = costOf(json.usage || {}, modelOf(model).price);
+  const cost = costOf(usage, modelOf(model).price);
+  cost.usd += searches * WEB_SEARCH_USD;
+  cost.searches = searches; cost.fetches = fetches; cost.rounds = jsons.length;
   dTotalUsd += cost.usd; updateDTotal();
   addSpent(cost.usd);
-  const text = (json.content || []).filter(b => b.type === "text").map(b => b.text).join("");
-  return { ok: true, body, json, ms, cost, text, stop: json.stop_reason };
+  const text = content.filter(b => b.type === "text").map(b => b.text).join("");
+  return { ok: true, body: firstBody, json: jsons.length === 1 ? jsons[0] : jsons, ms, cost, text, stop, content };
 }
 const usable = (r) => r.ok && r.stop !== "refusal" && r.text;
 
@@ -1096,14 +1202,17 @@ function fillCard(card, r, openJson) {
     t.textContent = r.error[0] + "\n次に：" + r.error[1];
   } else {
     let s = r.text || "（文字の返事がありません）";
-    if (r.stop === "refusal") s = "Claude がこの頼みを断りました。頼み方を変えてもう一度。";
+    if (r.stop === "refusal") { s = "Claude がこの頼みを断りました。\n次に：" + REFUSAL_NEXT; el.classList.add("err"); }
     else if (r.stop === "max_tokens") s += "\n\n⚠️ 返事が長すぎて途中で切れました。";
     t.textContent = s;
     if (r.stop !== "refusal" && r.text) addFiles(el, r.text);
     const c = r.cost;
     dEl("span", "cost",
       "今回 " + yen(c.usd) + "・" + (r.ms / 1000).toFixed(1) + " 秒・送った量 " + (c.inT + c.cw + c.cr).toLocaleString() +
-      " トークン／返ってきた量 " + c.outT.toLocaleString() + " トークン", el);
+      " トークン／返ってきた量 " + c.outT.toLocaleString() + " トークン" +
+      (c.searches || c.fetches ? "／検索 " + (c.searches || 0) + " 回（" + yen((c.searches || 0) * WEB_SEARCH_USD) + "）・ページの読み込み " + (c.fetches || 0) + " 回" : "") +
+      (c.rounds > 1 ? "／途中で止まったので続きを " + (c.rounds - 1) + " 回頼んだ" : ""), el);
+    if (r.content && r.content.some(b => b.type === "server_tool_use")) addSources(el, r.content);
   }
   const det = dEl("details", "", null, el);
   det.open = !!openJson;
@@ -1112,11 +1221,69 @@ function fillCard(card, r, openJson) {
   const pane = (h, obj, note) => {
     const w = dEl("div", "", null, g);
     dEl("h5", "", h, w);
-    dEl("pre", "", obj == null ? "（なし）" : JSON.stringify(obj, null, 2), w);
+    dEl("pre", "", obj == null ? "（なし）" : JSON.stringify(obj, shortenLong, 2), w);
     if (note) dEl("div", "note", note, w);
   };
   pane("送った中身", r.body, "合言葉（キー）は中身ではなく見出し（ヘッダ）で送るので、ここには出ません。");
   pane("返った中身", r.json, "usage＝使った量（料金のもと）。type が thinking の所は Claude が考えた跡で、返ってきた量に入ります。");
+}
+
+// JSON を見せるとき、画像・PDF のデータや暗号化された長い文字は省く（画面が重くならないように）
+function shortenLong(key, v) {
+  if (typeof v === "string" && v.length > 120 && (key === "data" || key.startsWith("encrypted"))) {
+    return v.slice(0, 40) + "…（長いので省略・全部で " + v.length.toLocaleString() + " 文字）";
+  }
+  return v;
+}
+
+// ---- 調べた跡：検索した言葉・見たページ・出典 ----
+function safeUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
+function addSources(el, content) {
+  const box = dEl("div", "d-files", null, el);
+  const queries = content.filter(b => b.type === "server_tool_use");
+  if (queries.length) {
+    const q = dEl("div", "d-file", null, box);
+    dEl("div", "note", "Claude が使った道具（順に）", q);
+    const ul = dEl("ul", "note", null, q);
+    for (const b of queries) {
+      const inp = b.input || {};
+      dEl("li", "", b.name === "web_search" ? "検索：「" + (inp.query || "") + "」" : b.name === "web_fetch" ? "ページを読む：" + (inp.url || "") : b.name, ul);
+    }
+  }
+  const seen = new Map(); // url -> { title, cited }
+  const add = (url, title, cited) => {
+    const u = safeUrl(url); if (!u) return;
+    const s = seen.get(u) || { title: "", cited: false };
+    if (title && !s.title) s.title = title;
+    if (cited) s.cited = true;
+    seen.set(u, s);
+  };
+  const errs = [];
+  for (const b of content) {
+    if (b.type === "web_search_tool_result") {
+      if (Array.isArray(b.content)) b.content.forEach(x => add(x.url, x.title, false));
+      else if (b.content && b.content.error_code) errs.push("検索：" + b.content.error_code);
+    } else if (b.type === "web_fetch_tool_result") {
+      const c = b.content || {};
+      if (c.type === "web_fetch_result") add(c.url, (c.content && c.content.title) || "", false);
+      else if (c.error_code) errs.push("ページの読み込み：" + c.error_code);
+    } else if (b.type === "text" && Array.isArray(b.citations)) {
+      b.citations.forEach(x => add(x.url, x.title || x.document_title, true));
+    }
+  }
+  if (seen.size) {
+    const s = dEl("div", "d-file", null, box);
+    dEl("div", "note", "見たページ（★＝答えの中で出典に使ったもの）。開いて、本当にそう書いてあるか確かめてください。", s);
+    const ul = dEl("ul", "", null, s);
+    const list = [...seen.entries()].sort((a, b) => (b[1].cited - a[1].cited));
+    for (const [u, v] of list) {
+      const li = dEl("li", "", v.cited ? "★ " : "", ul);
+      const a = dEl("a", "", v.title || u, li);
+      a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+      if (v.title) dEl("span", "note", "（" + new URL(u).hostname + "）", li);
+    }
+  }
+  if (errs.length) dEl("div", "warnText", "うまくいかなかった道具：" + errs.join("・") + "（max_uses_exceeded＝回数の上限に届いた）", box);
 }
 
 // ---- 返事の中のコードを取り出す：SVG は描く・どれもファイルで保存できる ----
@@ -1170,6 +1337,80 @@ function addFiles(el, text) {
   dEl("span", "spacer", null, row);
   const name = "koubou-" + n + "-answer.txt";
   dEl("button", "", "答え全体をファイルで保存（" + name + "）", row).onclick = () => saveFile(name, text, "txt");
+}
+
+// ---- 段6：画像・PDF を添える ----
+// 上限（公式）：画像は JPEG・PNG・GIF・WebP、1枚 10MB（base64）・8000×8000 px まで。PDF は1回 600 ページ・全体 128MB まで。
+// 工房では軽く保つため、1回に 10 個・合わせて 32MB まで。
+const IMG_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+const MAX_FILES = 10, MAX_IMAGE_B64 = 10 * 1024 * 1024, MAX_TOTAL_B64 = 32 * 1024 * 1024;
+const PDF_TOKENS_PER_PAGE = 3000 + 1568; // 文字 1,500〜3,000 ＋ 画像 最大 1,568（公式の目安の上の方）
+let dFiles = []; // { name, kind: "image"|"pdf", mediaType, b64, url, tokens, note }
+
+function readAsDataUrl(file) {
+  return new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ng(r.error); r.readAsDataURL(file); });
+}
+function imageSize(url) {
+  return new Promise((ok) => { const im = new Image(); im.onload = () => ok([im.naturalWidth, im.naturalHeight]); im.onerror = () => ok([0, 0]); im.src = url; });
+}
+// 画像のトークン＝28×28 px ごとに1つ。長い辺 2,576 px・4,784 トークンを超えると縮められる（Claude 4.7 以降のモデル）
+function imageTokens(w, h) {
+  if (!w || !h) return 1600;
+  let s = Math.min(1, 2576 / Math.max(w, h));
+  const t = (k) => Math.ceil(w * k / 28) * Math.ceil(h * k / 28);
+  while (t(s) > 4784) s *= 0.97;
+  return t(s);
+}
+function pdfPages(b64) {
+  try { const bin = atob(b64); const m = bin.match(/\/Type\s*\/Page(?![s\w])/g); return m ? m.length : 1; } catch { return 1; }
+}
+async function addPickedFiles(list) {
+  const msgs = [];
+  for (const f of list) {
+    if (dFiles.length >= MAX_FILES) { msgs.push("1回に添えられるのは " + MAX_FILES + " 個までです。"); break; }
+    const isPdf = f.type === "application/pdf", isImg = IMG_TYPES.includes(f.type);
+    if (!isPdf && !isImg) { msgs.push(f.name + "：この種類は読めません（JPEG・PNG・GIF・WebP・PDF だけ）。"); continue; }
+    const dataUrl = await readAsDataUrl(f);
+    const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+    if (isImg && b64.length > MAX_IMAGE_B64) { msgs.push(f.name + "：大きすぎます（1枚 約7MB まで）。小さくしてから選んでください。"); continue; }
+    if (dFiles.reduce((s, x) => s + x.b64.length, 0) + b64.length > MAX_TOTAL_B64) { msgs.push(f.name + "：合わせて大きすぎます（約24MB まで）。"); continue; }
+    const url = URL.createObjectURL(f);
+    if (isImg) {
+      const [w, h] = await imageSize(url);
+      if (w > 8000 || h > 8000) { URL.revokeObjectURL(url); msgs.push(f.name + "：縦か横が 8000 px を超えています。小さくしてから選んでください。"); continue; }
+      const tokens = imageTokens(w, h);
+      dFiles.push({ name: f.name, kind: "image", mediaType: f.type, b64, url, tokens, note: w + "×" + h + " px・約 " + tokens.toLocaleString() + " トークン" });
+    } else {
+      const pages = pdfPages(b64);
+      if (pages > 600) { URL.revokeObjectURL(url); msgs.push(f.name + "：ページが多すぎます（600 ページまで）。"); continue; }
+      const tokens = pages * PDF_TOKENS_PER_PAGE;
+      dFiles.push({ name: f.name, kind: "pdf", mediaType: "application/pdf", b64, url, tokens, note: "約 " + pages + " ページ・約 " + tokens.toLocaleString() + " トークン（ページ数は目安）" });
+    }
+  }
+  renderPicked();
+  $("dStatus").textContent = msgs.join(" ");
+}
+function renderPicked() {
+  const box = $("dPicked");
+  box.innerHTML = "";
+  dFiles.forEach((f, i) => {
+    const row = dEl("div", "d-pick", null, box);
+    if (f.kind === "image") { const im = dEl("img", "", null, row); im.src = f.url; im.alt = f.name; }
+    else dEl("span", "pdf-badge", "PDF", row);
+    const t = dEl("span", "what", f.name, row);
+    dEl("small", "", f.note, t);
+    dEl("button", "", "外す", row).onclick = () => { URL.revokeObjectURL(f.url); dFiles.splice(i, 1); renderPicked(); };
+  });
+  $("dPickClear").hidden = !dFiles.length;
+}
+function filesContent(p) {
+  // 画像・PDF を先に、頼みの文を最後に
+  return [
+    ...dFiles.map(f => f.kind === "image"
+      ? { type: "image", source: { type: "base64", media_type: f.mediaType, data: f.b64 } }
+      : { type: "document", source: { type: "base64", media_type: "application/pdf", data: f.b64 } }),
+    { type: "text", text: p },
+  ];
 }
 
 function parseParts(text) {
@@ -1226,6 +1467,31 @@ const RUNNERS = {
     fillCard(c2, await callApi(CHECKER_SYSTEM, "頼み：\n" + p + "\n\n答え：\n" + r1.text));
     dEl("div", "note", "確認係の指摘も「できました」と同じく仮です。指摘が本当か、自分で1回確かめてください。", out);
   },
+  6: async (p, out) => {
+    const files = dFiles.slice();
+    const g = dEl("div", "d-two", null, out);
+    const left = dEl("div", "d-card", null, g);
+    dEl("h4", "", "元の画像・PDF（見比べる）", left);
+    for (const f of files) {
+      dEl("div", "note", f.name, left);
+      if (f.kind === "image") { const im = dEl("img", "d-orig", null, left); im.src = "data:" + f.mediaType + ";base64," + f.b64; im.alt = f.name; }
+      else {
+        const bin = atob(f.b64), arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        const fr = dEl("iframe", "d-orig-pdf", null, left);
+        fr.title = f.name; fr.src = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+      }
+    }
+    const card = newCard(g, "Claude が読み取ったもの");
+    fillCard(card, await callApi(null, filesContent(p)));
+    dEl("div", "note", "左の元の画像と見比べて、読み違い（数字・名前・抜け）がないか確かめてください。読み違いはよくあります。", out);
+  },
+  7: async (p, out) => {
+    const n = Number($("dMaxUses").value);
+    const card = newCard(out, "調べた答え", "道具：ウェブ検索・ページの読み込み（それぞれ1回の頼みで " + n + " 回まで）");
+    card.t.textContent = "調べています…（検索やページの読み込みで、少し時間がかかります）";
+    fillCard(card, await callApi(null, p, dModel(), { tools: webTools(n) }));
+  },
   5: async (p, out, ra, rb, models) => {
     const g = dEl("div", models.length >= 3 ? "d-three" : "d-two", null, out);
     const cards = models.map(id => { const m = modelOf(id); return newCard(g, m.name, m.note + "（入力 $" + m.price.input + "・出力 $" + m.price.output + "／100万トークン）"); });
@@ -1255,6 +1521,8 @@ function setStage(n) {
   $("dRules").hidden = n !== 2;
   $("dModelRow").hidden = n === 5;
   $("dModels").hidden = n !== 5;
+  $("dFileBox").hidden = n !== 6;
+  $("dWebRow").hidden = n !== 7;
   $("dPrompt").placeholder = "例：" + s.sample;
   updateRunLabel();
   for (const id in dOuts) dOuts[id].hidden = Number(id) !== n;
@@ -1278,7 +1546,7 @@ for (const m of MODELS) {
 function setDBusy(on) {
   dBusy = on;
   $("dRun").disabled = on;
-  document.querySelectorAll(".d-tab, #dModel, #dModels input").forEach(b => { b.disabled = on; });
+  document.querySelectorAll(".d-tab, #dModel, #dModels input, #dFile, #dPicked button, #dPickClear, #dMaxUses").forEach(b => { b.disabled = on; });
   $("btnMode").disabled = on;
   $("dStatus").textContent = on ? "投げています…" : "";
 }
@@ -1292,8 +1560,10 @@ async function dRun() {
   if (dStage === 2 && (!ra || !rb)) { $("dStatus").textContent = "決まり A と B の両方を書いてください。"; return; }
   const models = checkedModels();
   if (dStage === 5 && models.length < 2) { $("dStatus").textContent = "比べるモデルに2つ以上、印を付けてください。"; return; }
+  if (dStage === 6 && !dFiles.length) { $("dStatus").textContent = "読ませる画像か PDF を選んでください。"; return; }
   const est = estimate(dStage, p, ra, rb, models);
-  if (!(await askConfirm(est))) return;
+  const extra = dStage === 6 ? ["写真・PDF に、生徒の名前・顔・成績・答案が写っていない（隅まで見た）", "画像・PDF も Anthropic（Claude の会社）に送られる"] : [];
+  if (!(await askConfirm(est, extra))) return;
   if (dStage === 2) lsSet(D_RULES_STORE, { a: ra, b: rb });
   const stage = dStage, out = dOuts[stage];
   out.innerHTML = "";
@@ -1315,7 +1585,9 @@ document.querySelectorAll(".d-tab").forEach(b => { b.onclick = () => setStage(Nu
 $("dRun").onclick = dRun;
 $("dPrompt").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) dRun(); });
 $("dExample").onclick = () => { $("dPrompt").value = STAGES.find(x => x.id === dStage).sample; $("dPrompt").focus(); };
-$("dRulesReset").onclick = () => { $("dRuleA").value = RULE_A_SAMPLE; $("dRuleB").value = RULE_B_SAMPLE; };
+$("dFile").onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ""; await addPickedFiles(fs); };
+$("dPickClear").onclick = () => { dFiles.forEach(f => URL.revokeObjectURL(f.url)); dFiles = []; renderPicked(); };
+$("dRulesReset").onclick =() => { $("dRuleA").value = RULE_A_SAMPLE; $("dRuleB").value = RULE_B_SAMPLE; };
 
 function setMode(direct) {
   $("build").hidden = direct;
