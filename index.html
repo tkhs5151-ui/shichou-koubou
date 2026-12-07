@@ -67,14 +67,41 @@
   .note { font-size: 12px; color: var(--sub); }
   #status { font-size: 13px; color: var(--sub); }
 
-  dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); max-width: 520px; width: calc(100% - 32px); }
+  dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); max-width: 560px; width: calc(100% - 32px); max-height: 88vh; overflow-y: auto; }
+  dialog ol li, dialog ul li { margin-bottom: 6px; }
   dialog::backdrop { background: rgba(0,0,0,.35); }
   dialog h2 { margin-top: 0; font-size: 17px; }
   dialog input { font: inherit; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
   dialog p, dialog li { font-size: 14px; }
   .saved { color: var(--ok); font-size: 13px; }
+  .warnText { color: var(--err); font-size: 13px; }
+
+  #tutBar { border: 1px solid var(--accent); border-radius: 10px; padding: 8px 10px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+  .tut-title { font-weight: 700; font-size: 14px; }
+  .tut-body { white-space: pre-wrap; }
+  .tut-memo { background: var(--claude); border-radius: 8px; padding: 6px 8px; }
+  .tut-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .tut-list li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; }
+  .tut-list .what { flex: 1; font-size: 14px; }
+  .tut-list .what small { display: block; color: var(--sub); }
+  .tut-list .mark { width: 1.6em; text-align: center; }
+  .learned { border-left: 3px solid var(--ok); padding-left: 8px; }
+
+  dialog h3 { font-size: 15px; margin: 16px 0 6px; }
+  dialog label { display: block; font-size: 13px; color: var(--sub); margin: 8px 0 2px; }
+  .steps { padding-left: 1.2em; }
+  .steps li { margin-bottom: 8px; }
+  .steps input[type=checkbox] { margin-right: 6px; width: auto; }
+  .steps label.inline { display: inline; color: var(--ink); font-size: 14px; font-weight: 600; margin: 0; }
+  .preview { font-size: 13px; word-break: break-all; }
+  .result { border: 1px solid var(--ok); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .result a, dialog a { color: var(--accent); }
 
   @media (max-width: 760px) {
+    header { flex-wrap: wrap; gap: 6px 8px; }
+    header h1 { flex-basis: 100%; }
+    header .spacer { display: none; }
+    header .total { flex-basis: 100%; }
     main { grid-template-columns: 1fr; grid-template-rows: auto minmax(360px, 1fr); }
     #left { border-right: 0; border-bottom: 1px solid var(--line); max-height: 60vh; }
   }
@@ -85,6 +112,8 @@
   <h1>室長の工房</h1>
   <span class="spacer"></span>
   <span class="total" id="total">この会話の料金 0円</span>
+  <button id="btnHelp">はじめに</button>
+  <button id="btnTut">チュートリアル</button>
   <button id="btnNew" title="会話を消して最初から">新しく始める</button>
   <button id="btnKey">Claude の合言葉</button>
 </header>
@@ -96,6 +125,16 @@
       <p class="hint">Claude の出来は毎回少しずつ違います。違って当たり前です。</p>
     </div>
     <div id="composer">
+      <div id="tutBar" hidden>
+        <div class="tut-title" id="tutTitle"></div>
+        <div class="tut-body" id="tutBody"></div>
+        <div class="tut-memo" id="tutMemo" hidden></div>
+        <div class="row">
+          <button id="btnTutDone">できた ✅</button>
+          <span class="spacer"></span>
+          <button id="btnTutClose" title="チュートリアルの表示を閉じる">閉じる</button>
+        </div>
+      </div>
       <textarea id="prompt" placeholder="例：入試の日（2027年2月10日）まで、あと何日かを大きく表示するカウントダウンを作って"></textarea>
       <div class="row">
         <span id="status"></span>
@@ -112,11 +151,105 @@
       <span>右の枠＝作ったアプリ（囲いの中で動く）</span>
       <span class="spacer"></span>
       <button id="btnReload" disabled>もう一度動かす</button>
+      <button id="btnPublish" disabled>GitHub に上げる</button>
     </div>
     <div id="empty">まだ何も作っていません。<br>左で頼むと、ここにアプリが出ます。</div>
     <iframe id="frame" sandbox="allow-scripts" title="作ったアプリ" hidden></iframe>
   </section>
 </main>
+
+<dialog id="helpDialog">
+  <h2>はじめに（工房の使い方）</h2>
+  <p>工房は、日本語で頼むと Claude が小さなアプリ（HTML 1枚）を作り、右の枠でその場で動かす道具です。</p>
+  <ol>
+    <li><b>合言葉を保存する（最初の1回だけ）</b><br>右上の「Claude の合言葉」に、高橋さんから受け取った合言葉を貼って「保存」。この PC のこのブラウザにだけ残ります。</li>
+    <li><b>頼む</b><br>左下の「見本の文を入れる」→「頼む」。1回目はこの見本（入試までのカウントダウン）がおすすめです。</li>
+    <li><b>右で動いたか見る</b><br>右の枠にアプリが出ます。残りの日数が合っているか、カレンダーで1回確かめてください（Claude の「できました」は仮です）。</li>
+    <li><b>料金を見る</b><br>返事の下に「今回◯円」、上に「この会話の料金」が出ます。直してと続けて頼むほど、1回ごとの料金は上がります。長くなったら「新しく始める」。</li>
+  </ol>
+  <p>慣れるまでは、右上の「<b>チュートリアル</b>」を1から順に（4本・1本で1つだけ学ぶ）。4本目で、作ったアプリを GitHub に上げて公開します。</p>
+  <p><b>守ること</b></p>
+  <ul>
+    <li>頼む文は Anthropic（Claude の会社）に送られます。<b>生徒の名前・成績は書かない</b>。</li>
+    <li>合言葉は人に見せない・LINE やメールに貼らない。この PC を人に貸すときは、合言葉の画面の「この PC から消す」。</li>
+    <li>Claude の出来は毎回少しずつ違います。違って当たり前です。</li>
+  </ul>
+  <p><b>困ったら</b>：赤い枠の「次に」を見る。「高橋さんに相談」と出たら、その文をそのまま高橋さんに伝えてください（使える金額の上限・合言葉の期限もこの形で知らせます）。</p>
+  <div class="row">
+    <span class="spacer"></span>
+    <button id="btnHelpClose" class="primary">閉じる</button>
+  </div>
+</dialog>
+
+<dialog id="tutDialog">
+  <h2>チュートリアル</h2>
+  <p>1本で1つだけ学びます。順にどうぞ。終わったら「できた ✅」を押すと、ここに ✅ が付きます。</p>
+  <ul class="tut-list" id="tutList"></ul>
+  <p class="note">4本のあとは、自分の作りたいものへ。</p>
+  <div class="row">
+    <span class="spacer"></span>
+    <button id="btnTutDialogClose" class="primary">閉じる</button>
+  </div>
+</dialog>
+
+<dialog id="ghDialog">
+  <h2>GitHub に上げて公開する</h2>
+  <p>右の枠のアプリを、あなたの GitHub のリポジトリに上げます。上げたアプリは <b>誰でも見られる URL</b> になります（生徒の名前・成績が入ったものは上げない）。</p>
+
+  <details id="ghSetup">
+    <summary><b>はじめての GitHub（最初の1回だけ）</b></summary>
+    <p class="note">GitHub の画面は時々変わります。ボタンの名前が違ったら、各段の「公式の手順」を見てください。</p>
+    <ol class="steps">
+      <li><label class="inline"><input type="checkbox" data-step="account">アカウントを作る</label>
+        <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>（無料）。ユーザー名は公開 URL に出ます。</li>
+      <li><label class="inline"><input type="checkbox" data-step="repo">リポジトリ（アプリを入れる箱）を作る</label>
+        <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> を開き、名前を入れ、<b>Public</b> を選び、<b>Add a README file</b> に印を付けて Create。<br>
+        Public にするのは、無料のまま公開ページ（GitHub Pages）を出すため。中身は誰でも見られます。<br>
+        名前はあなたが決めます。下の欄で、使えるか・公開 URL がどうなるかを先に見られます。</li>
+      <li><label class="inline"><input type="checkbox" data-step="token">GitHub の合言葉（トークン）を作る</label>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">新しいトークンの画面</a>で：
+        名前は「工房」など／<b>Expiration（期限）</b>を付ける／<b>Repository access</b> は <b>Only select repositories</b> で、上で作ったリポジトリだけを選ぶ／<b>Permissions</b> の <b>Contents</b> を <b>Read and write</b>／Generate。出てきた文字（github_pat_ で始まる）を下の欄に貼る。
+        <a href="https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">公式の手順</a></li>
+      <li><label class="inline"><input type="checkbox" data-step="pages">公開ページを有効にする</label>
+        リポジトリの <b>Settings</b> → <b>Pages</b> → Branch を <b>main</b>・<b>/ (root)</b> にして Save。
+        <a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">公式の手順</a></li>
+    </ol>
+  </details>
+
+  <h3>あなたの GitHub</h3>
+  <label for="ghOwner">ユーザー名</label>
+  <input id="ghOwner" autocomplete="off" spellcheck="false" placeholder="例：shichou-taro">
+  <label for="ghRepo">リポジトリの名前</label>
+  <input id="ghRepo" autocomplete="off" spellcheck="false" placeholder="例：my-apps">
+  <div class="preview" id="ghRepoPreview"></div>
+  <label for="ghToken">GitHub の合言葉（トークン）</label>
+  <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_ で始まる長い文字">
+  <div class="row" style="margin-top:6px">
+    <span id="ghState" class="saved"></span>
+    <span class="spacer"></span>
+    <button id="btnGhForget">合言葉をこの PC から消す</button>
+    <button id="btnGhSave">保存</button>
+  </div>
+
+  <h3>上げる</h3>
+  <label for="ghFolder">フォルダの名前（アプリごとに1つ）</label>
+  <input id="ghFolder" autocomplete="off" spellcheck="false" placeholder="例：countdown">
+  <div class="preview" id="ghFolderPreview"></div>
+  <div class="row" style="margin-top:6px">
+    <span id="ghStatus" class="note"></span>
+    <span class="spacer"></span>
+    <button id="btnGhUpload" class="primary">上げる</button>
+  </div>
+  <div id="ghResult"></div>
+
+  <h3>上げたアプリ</h3>
+  <ul id="ghApps" class="note"></ul>
+
+  <div class="row">
+    <span class="spacer"></span>
+    <button id="btnGhClose">閉じる</button>
+  </div>
+</dialog>
 
 <dialog id="keyDialog">
   <h2>Claude の合言葉（API のキー）</h2>
@@ -226,6 +359,7 @@ function showApp(html) {
   f.hidden = false;
   f.srcdoc = html;
   $("btnReload").disabled = false;
+  $("btnPublish").disabled = false;
 }
 
 function updateTotal() {
@@ -430,16 +564,248 @@ $("btnKeyDelete").onclick = () => { deleteKey(); $("keyState").textContent = "�
 // ---- そのほか ----
 $("btnSend").onclick = send;
 $("prompt").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send(); });
-$("btnExample").onclick = () => { $("prompt").value = EXAMPLE; $("prompt").focus(); };
+$("btnExample").onclick = () => {
+  const t = TUTORIALS.find(x => x.id === currentTut);
+  $("prompt").value = (t && t.sample) || EXAMPLE;
+  $("prompt").focus();
+};
 $("btnReload").onclick = () => { if (lastHtml) { $("frame").srcdoc = ""; setTimeout(() => showApp(lastHtml), 0); } };
 $("btnNew").onclick = () => {
   if (busy) return;
   messages = []; totalYen = 0; lastHtml = ""; updateTotal();
   [...$("log").querySelectorAll(".msg")].forEach(el => el.remove());
-  $("frame").hidden = true; $("frame").srcdoc = ""; $("empty").hidden = false; $("btnReload").disabled = true;
+  $("frame").hidden = true; $("frame").srcdoc = ""; $("empty").hidden = false; $("btnReload").disabled = true; $("btnPublish").disabled = true;
   $("status").textContent = "新しい会話です。";
 };
-if (!loadKey() && !DEV_PROXY) $("status").textContent = "はじめに右上の「Claude の合言葉」を保存してください。";
+// ---- チュートリアル ----
+const TUT_STORE = "koubou.tutDone";
+// 高橋メモの文は本人の確認待ち（memo）。
+const TUTORIALS = [
+  {
+    id: 1, title: "1 カウントダウンを作る", learn: "頼む → 右で動く",
+    body: "「見本の文を入れる」→「頼む」。右の枠に出たら、残りの日数をカレンダーで1回確かめる。",
+    sample: EXAMPLE,
+    done: "頼んだ文から HTML ができて、右の枠で動いた。",
+  },
+  {
+    id: 2, title: "2 直してもらう", learn: "会話で直す・料金が積み上がる",
+    body: "1で作った会話のまま、直してほしいことを頼む（「新しく始める」は押さない）。\nAPI（Claude）は前の話を覚えていない。工房がこれまでの会話を毎回まとめて送り直すので、直すたびに「今回◯円」が少しずつ上がる。上の「この会話の料金」と見比べる。",
+    memo: "高橋メモ：大きく直す前に「どう直すつもりか」を先に Claude に言ってもらい、よければ作ってもらう（返事を待ってから作る）。",
+    sample: "文字をもっと大きくして、背景を落ち着いた青にして。「入試まで」の言い方を「本番まで」に変えて。",
+    done: "会話の続きで直せた。直すたびに1回の料金が上がるのを見た。",
+  },
+  {
+    id: 3, title: "3 給料の計算を作って確かめる", learn: "作る前に決める・確かめる",
+    body: "先に「新しく始める」。見本のように、作る前に5つ（何のため・誰が使う・どこで使う・何を入れて何が出る・どう確かめる）を書いて頼む。\nできたら、答えが分かっている数字（時給1100円・10:00〜15:00・休憩60分＝4400円）を入れて、電卓と合うか確かめる。",
+    memo: "高橋メモ：Claude の「できました」は仮。答えが分かっている数字を自分で1回入れて、実物で確かめる。",
+    sample: "アルバイトの1日の給料を計算するアプリを作って。\n・何のため：時給と働いた時間から、その日の給料を出したい\n・誰が使う：自分\n・どこで使う：PC とスマホ\n・何を入れて何が出る：時給（円）・始めた時刻・終わった時刻・休憩（分）を入れると、働いた時間と給料（円）が出る\n・どう確かめる：時給1100円・10:00〜15:00・休憩60分なら、4時間で4400円になること",
+    done: "作る前に5つを決めて頼み、答えの分かっている数字で確かめた。",
+  },
+  {
+    id: 4, title: "4 カウントダウンを公開する", learn: "GitHub の合言葉 → 上げる → URL",
+    body: "右の枠にカウントダウンを出しておく（無ければ1の見本でもう一度作る）。右上の「GitHub に上げる」を押し、「はじめての GitHub」を上から順に。上げたら、出てきた URL をスマホでも開いてみる（反映まで数分かかる）。",
+    sample: EXAMPLE,
+    done: "GitHub のリポジトリのフォルダに index.html を上げ（＝コミット）、公開 URL で開けた。",
+    openGh: true,
+  },
+];
+let currentTut = 0;
+function loadDone() { try { return JSON.parse(localStorage.getItem(TUT_STORE) || "[]"); } catch { return []; } }
+function saveDone(arr) { try { localStorage.setItem(TUT_STORE, JSON.stringify(arr)); } catch {} }
+
+function renderTutList() {
+  const done = loadDone();
+  const ul = $("tutList");
+  ul.innerHTML = "";
+  for (const t of TUTORIALS) {
+    const li = document.createElement("li");
+    const mark = document.createElement("span"); mark.className = "mark"; mark.textContent = done.includes(t.id) ? "✅" : "・";
+    const what = document.createElement("span"); what.className = "what"; what.textContent = t.title;
+    const sm = document.createElement("small"); sm.textContent = "学ぶこと：" + t.learn; what.appendChild(sm);
+    const b = document.createElement("button"); b.textContent = done.includes(t.id) ? "もう一度" : "始める";
+    b.onclick = () => { $("tutDialog").close(); startTut(t.id); };
+    li.append(mark, what, b);
+    ul.appendChild(li);
+  }
+}
+function startTut(id) {
+  const t = TUTORIALS.find(x => x.id === id);
+  currentTut = id;
+  $("tutTitle").textContent = "チュートリアル " + t.title + "（学ぶこと：" + t.learn + "）";
+  $("tutBody").textContent = t.body;
+  $("tutMemo").hidden = !t.memo;
+  $("tutMemo").textContent = t.memo || "";
+  $("tutBar").hidden = false;
+  if (t.openGh) openGh();
+}
+$("btnTut").onclick = () => { renderTutList(); $("tutDialog").showModal(); };
+$("btnTutDialogClose").onclick = () => $("tutDialog").close();
+$("btnTutClose").onclick = () => { $("tutBar").hidden = true; currentTut = 0; };
+$("btnTutDone").onclick = () => {
+  const t = TUTORIALS.find(x => x.id === currentTut);
+  if (!t) return;
+  const done = loadDone();
+  if (!done.includes(t.id)) { done.push(t.id); saveDone(done); }
+  const el = addMsg("hint learned", "✅ チュートリアル " + t.title + "：" + t.done);
+  el.classList.remove("msg");
+  $("tutBar").hidden = true; currentTut = 0;
+  renderTutList(); $("tutDialog").showModal();
+};
+
+// ---- GitHub に上げる ----
+const GH_STORE = "koubou.github";       // { owner, repo }
+const GH_TOKEN_STORE = "koubou.githubToken";
+const GH_APPS_STORE = "koubou.githubApps";
+const GH_STEPS_STORE = "koubou.githubSteps";
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch {} }
+
+const REPO_RE = /^[A-Za-z0-9._-]{1,100}$/;
+const FOLDER_RE = /^[a-z0-9][a-z0-9-]{0,49}$/;
+function pagesUrl(owner, repo, folder) {
+  const host = owner.toLowerCase() + ".github.io";
+  const base = repo.toLowerCase() === host ? "https://" + host + "/" : "https://" + host + "/" + repo + "/";
+  return folder ? base + folder + "/" : base;
+}
+function updateGhPreviews() {
+  const owner = $("ghOwner").value.trim(), repo = $("ghRepo").value.trim(), folder = $("ghFolder").value.trim();
+  if (!repo) $("ghRepoPreview").textContent = "";
+  else if (!REPO_RE.test(repo)) $("ghRepoPreview").innerHTML = '<span class="warnText">使えるのは 半角の英字・数字・「-」「_」「.」だけ（日本語・空白は使えない）。小文字と「-」がおすすめ。</span>';
+  else $("ghRepoPreview").textContent = "使えます。公開 URL の形：" + pagesUrl(owner || "ユーザー名", repo, "");
+  if (!folder) $("ghFolderPreview").textContent = "";
+  else if (!FOLDER_RE.test(folder)) $("ghFolderPreview").innerHTML = '<span class="warnText">半角の小文字・数字・「-」だけ（先頭は英字か数字）。</span>';
+  else $("ghFolderPreview").textContent = "できるファイル：" + folder + "/index.html　公開 URL：" + pagesUrl(owner || "ユーザー名", repo || "リポジトリ", folder);
+}
+function renderGhApps() {
+  const apps = lsGet(GH_APPS_STORE, []);
+  const ul = $("ghApps");
+  ul.innerHTML = apps.length ? "" : "<li>まだありません</li>";
+  for (const a of apps) {
+    const li = document.createElement("li");
+    li.innerHTML = "<b></b>（最後に上げた日 <span></span>）：<a target=_blank rel=noopener>公開 URL</a>・<a target=_blank rel=noopener>履歴</a>";
+    li.querySelector("b").textContent = a.folder;
+    li.querySelector("span").textContent = a.date;
+    const [u, h] = li.querySelectorAll("a"); u.href = a.url; h.href = a.history;
+    ul.appendChild(li);
+  }
+}
+function openGh() {
+  const s = lsGet(GH_STORE, {});
+  $("ghOwner").value = s.owner || ""; $("ghRepo").value = s.repo || "";
+  $("ghToken").value = "";
+  const tok = lsGet(GH_TOKEN_STORE, "");
+  $("ghState").textContent = tok ? "合言葉は保存済み（末尾 " + tok.slice(-4) + "）" : "";
+  const steps = lsGet(GH_STEPS_STORE, {});
+  document.querySelectorAll("#ghSetup input[data-step]").forEach(cb => { cb.checked = !!steps[cb.dataset.step]; });
+  $("ghSetup").open = !(steps.account && steps.repo && steps.token && steps.pages);
+  if (!$("ghFolder").value && currentTut === 4) $("ghFolder").value = "countdown";
+  $("ghResult").innerHTML = ""; $("ghStatus").textContent = lastHtml ? "" : "右の枠にアプリがありません。先に作ってください。";
+  updateGhPreviews(); renderGhApps();
+  if (!$("ghDialog").open) $("ghDialog").showModal();
+}
+document.querySelectorAll("#ghSetup input[data-step]").forEach(cb => cb.addEventListener("change", () => {
+  const steps = lsGet(GH_STEPS_STORE, {}); steps[cb.dataset.step] = cb.checked; lsSet(GH_STEPS_STORE, steps);
+}));
+["ghOwner", "ghRepo", "ghFolder"].forEach(id => $(id).addEventListener("input", updateGhPreviews));
+$("btnPublish").onclick = openGh;
+$("btnGhClose").onclick = () => $("ghDialog").close();
+function saveGhSettings() {
+  const owner = $("ghOwner").value.trim(), repo = $("ghRepo").value.trim(), tok = $("ghToken").value.trim();
+  if (!owner || !REPO_RE.test(repo)) { $("ghState").textContent = ""; $("ghStatus").textContent = "ユーザー名とリポジトリの名前を見直してください。"; return false; }
+  lsSet(GH_STORE, { owner, repo });
+  if (tok) {
+    if (!/^(github_pat_|ghp_)/.test(tok)) { $("ghStatus").textContent = "GitHub の合言葉は github_pat_ で始まります。貼り間違いがないか見てください。"; return false; }
+    lsSet(GH_TOKEN_STORE, tok); $("ghToken").value = "";
+  }
+  const t = lsGet(GH_TOKEN_STORE, "");
+  $("ghState").textContent = t ? "保存しました（合言葉の末尾 " + t.slice(-4) + "）" : "保存しました（合言葉はまだ）";
+  return true;
+}
+$("btnGhSave").onclick = saveGhSettings;
+$("btnGhForget").onclick = () => { lsDel(GH_TOKEN_STORE); $("ghState").textContent = "GitHub の合言葉をこの PC から消しました。"; };
+
+function b64utf8(s) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function ghErr(status, where) {
+  if (status === 401) return "GitHub の合言葉が違うか、期限が切れています。作り直して貼り直してください。";
+  if (status === 403) return "この合言葉では書き込めません。トークンの Permissions で Contents を Read and write にしたか、見てください。";
+  if (status === 404 && where === "repo") return "リポジトリが見つかりません。ユーザー名・リポジトリの名前が合っているか、トークンでこのリポジトリを選んだか、見てください。";
+  if (status === 409 || status === 422) return "GitHub 側で食い違いが起きました。少し待ってもう一度「上げる」。";
+  return "うまくいきませんでした（" + status + "）。続くなら高橋さんに相談。";
+}
+$("btnGhUpload").onclick = async () => {
+  if (!lastHtml) { $("ghStatus").textContent = "右の枠にアプリがありません。先に作ってください。"; return; }
+  if (!saveGhSettings()) return;
+  const { owner, repo } = lsGet(GH_STORE, {});
+  const token = lsGet(GH_TOKEN_STORE, "");
+  const folder = $("ghFolder").value.trim();
+  if (!token) { $("ghStatus").textContent = "GitHub の合言葉を貼って保存してください。"; return; }
+  if (!FOLDER_RE.test(folder)) { $("ghStatus").textContent = "フォルダの名前を見直してください。"; return; }
+  const H = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  const api = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo);
+  $("btnGhUpload").disabled = true; $("ghStatus").textContent = "上げています…"; $("ghResult").innerHTML = "";
+  try {
+    const r0 = await fetch(api, { headers: H });
+    if (!r0.ok) throw new Error(ghErr(r0.status, "repo"));
+    const repoInfo = await r0.json();
+    const branch = repoInfo.default_branch || "main";
+    const path = folder + "/index.html";
+    let sha;
+    const r1 = await fetch(api + "/contents/" + path + "?ref=" + encodeURIComponent(branch), { headers: H });
+    if (r1.ok) sha = (await r1.json()).sha;
+    else if (r1.status !== 404) throw new Error(ghErr(r1.status, "file"));
+    const message = (sha ? "工房から：" + folder + " を上書き" : "工房から：" + folder + " を作った");
+    const r2 = await fetch(api + "/contents/" + path, {
+      method: "PUT", headers: { ...H, "Content-Type": "application/json" },
+      body: JSON.stringify({ message, content: b64utf8(lastHtml), branch, ...(sha ? { sha } : {}) }),
+    });
+    if (!r2.ok) throw new Error(ghErr(r2.status, "put"));
+    const out = await r2.json();
+    const url = pagesUrl(owner, repo, folder);
+    const repoUrl = "https://github.com/" + owner + "/" + repo;
+    const history = repoUrl + "/commits/" + branch + "/" + folder;
+    const fileUrl = (out.content && out.content.html_url) || (repoUrl + "/blob/" + branch + "/" + path);
+    const commitUrl = (out.commit && out.commit.html_url) || history;
+    const box = document.createElement("div"); box.className = "result";
+    box.innerHTML =
+      "<b>上げました。</b><br>リポジトリ：<a target=_blank rel=noopener id=r1></a><br>フォルダ：<span id=r2></span>／ファイル：<a target=_blank rel=noopener id=r3></a>（<span id=r4></span>・前の版は履歴に残る）<br>" +
+      "コミットの一言：「<a target=_blank rel=noopener id=r5></a>」<br>公開 URL：<a target=_blank rel=noopener id=r6></a><br>" +
+      "<span class=note>公開 URL に出るまで数分かかります。404 のときは少し待つか、「はじめての GitHub」の4（公開ページを有効にする）を確かめてください。</span><br><a target=_blank rel=noopener id=r7>履歴を見る</a>";
+    const q = (id) => box.querySelector("#" + id);
+    q("r1").textContent = owner + "/" + repo; q("r1").href = repoUrl;
+    q("r2").textContent = folder + "/";
+    q("r3").textContent = "index.html"; q("r3").href = fileUrl;
+    q("r4").textContent = sha ? "上書きした" : "新しく作った";
+    q("r5").textContent = message; q("r5").href = commitUrl;
+    q("r6").textContent = url; q("r6").href = url;
+    q("r7").href = history;
+    $("ghResult").appendChild(box);
+    $("ghStatus").textContent = "";
+    const apps = lsGet(GH_APPS_STORE, []).filter(a => !(a.folder === folder && a.repo === repo));
+    apps.unshift({ folder, repo, date: new Date().toLocaleDateString("ja-JP"), url, history });
+    lsSet(GH_APPS_STORE, apps);
+    renderGhApps();
+  } catch (e) {
+    $("ghStatus").textContent = "";
+    const box = document.createElement("div"); box.className = "msg error";
+    box.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "GitHub につながりませんでした。ネットの接続を確かめて、もう一度。";
+    $("ghResult").appendChild(box);
+  } finally {
+    $("btnGhUpload").disabled = false;
+  }
+};
+
+$("btnHelp").onclick = () => $("helpDialog").showModal();
+$("btnHelpClose").onclick = () => $("helpDialog").close();
+if (!loadKey() && !DEV_PROXY) {
+  $("status").textContent = "はじめに右上の「Claude の合言葉」を保存してください。";
+  $("helpDialog").showModal(); // 合言葉がまだ無い＝初めて開いたとき
+}
 if (DEV_PROXY) $("status").textContent = "開発用プロキシで動いています。";
 </script>
 </body>
