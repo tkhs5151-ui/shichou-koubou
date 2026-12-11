@@ -33,6 +33,9 @@
   header .spacer { flex: 1; }
   header .total { color: var(--sub); font-size: 13px; }
   header .spent { font-size: 13px; padding: 4px 10px; }
+  a.btnlink { display: inline-block; text-decoration: none; border-radius: 8px; padding: 6px 12px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+  a.btnlink.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .consult-btn { display: inline-block; margin-top: 6px; font-size: 13px; padding: 4px 10px; border-color: var(--err); color: var(--err); }
   header .spent.high { border-color: var(--warn); color: var(--warn); }
   header .spent.over { border-color: var(--err); color: var(--err); }
   button {
@@ -168,6 +171,7 @@
   <button class="spent" id="btnSpent" title="これまでに使った合計（工房の目安）">これまでの合計 0円</button>
   <button id="btnMode" title="アプリを作る以外の使い方（下書き・要約・言い換え）を試す">API に直接投げる</button>
   <button id="btnHelp">はじめに</button>
+  <button id="btnConsult" title="GitHub の Issue のページで高橋さんに相談する">高橋さんに相談</button>
   <button id="btnTut">チュートリアル</button>
   <button id="btnNew" title="会話を消して最初から">新しく始める</button>
   <button id="btnKey">Claude の合言葉</button>
@@ -272,6 +276,23 @@
   </div>
 </section>
 
+<dialog id="consultDialog">
+  <h2>高橋さんに相談</h2>
+  <p class="warnText"><b>このページは誰でも読めます。</b>生徒・教室のこと、合言葉（Claude・GitHub）は書かないでください。</p>
+  <ul>
+    <li>押すと、GitHub の「Issue」（要望を書く紙）のページが新しいタブで開きます。題と、4つの枠（何をしたいか・頻度・いまのやり方・「できた」の状態）が入っています。</li>
+    <li>書くには <b>GitHub のアカウント</b>が要ります（まだなら、チュートリアル4の前半で作ります）。「Sign in」と出たらログインしてください。</li>
+    <li>開いたページで中身を見直し、最後に緑の送信のボタン（Create）を押すと高橋さんに届きます。押さずに閉じれば送られません。</li>
+    <li>種類と役だけで書く（例：「生徒の記録」「ある講師」）。仕事の細かい中身は会って話す。</li>
+  </ul>
+  <p id="consultFrom" class="note" hidden></p>
+  <div class="row">
+    <span class="spacer"></span>
+    <button id="btnConsultClose">閉じる</button>
+    <a id="consultLink" class="btnlink primary" target="_blank" rel="noopener noreferrer" href="#">相談のページを開く</a>
+  </div>
+</dialog>
+
 <dialog id="spentDialog">
   <h2>これまでに使った合計</h2>
   <p id="spentBig" style="font-size:20px;font-weight:700;margin:4px 0"></p>
@@ -335,7 +356,7 @@
     <li><b>断られたら</b>：言い方を変えて何度も頼み直さず、高橋さんに相談。断られただけで決まりに反したとは限りませんが、断られた頼みを言い換えて通そうとすること自体が決まりで禁止されています。</li>
     <li>公式の利用の決まり（英語）：<a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a></li>
   </ul>
-  <p><b>困ったら</b>：赤い枠の「次に」を見る。「高橋さんに相談」と出たら、その文をそのまま高橋さんに伝えてください（使える金額の上限・合言葉の期限もこの形で知らせます）。</p>
+  <p><b>困ったら</b>：赤い枠の「次に」を見る。「高橋さんに相談」と出たら、その文をそのまま高橋さんに伝えてください（使える金額の上限・合言葉の期限もこの形で知らせます）。右上や赤い枠の「高橋さんに相談」のボタンを押すと、GitHub の相談のページ（誰でも読める）が開きます。</p>
   <div class="row">
     <span class="spacer"></span>
     <button id="btnHelpClose" class="primary">閉じる</button>
@@ -527,13 +548,15 @@ function addMsg(kind, text) {
   return el;
 }
 
-function addError(title, next) {
+// status＝相談のページに入れる「状態」（HTTP の番号や refusal）。頼んだ文・会話は入れない
+function addError(title, next, status) {
   const el = addMsg("error", title);
   if (next) {
     const n = document.createElement("span");
     n.className = "next";
     n.textContent = "次に：" + next;
     el.appendChild(n);
+    addConsultButton(el, next, { where: "アプリを作る画面", status, title });
   }
 }
 
@@ -578,6 +601,40 @@ function explanationOf(text) {
 
 // 断られたとき（stop_reason が refusal）の「次に」。言い換えて通そうとするのは利用の決まりで禁止（Usage Policy・2026-11-12 版で確かめた）
 const REFUSAL_NEXT = "言い方を変えて何度も頼み直さず、高橋さんに相談してください（断られただけで決まりに反したとは限りません。くわしくは「はじめに」の「守ること」）。";
+
+// ---- 高橋さんに相談（工房のリポジトリの Issue のページを開くだけ・工房のための鍵は増やさない） ----
+// ⛔ 本文に合言葉・頼んだ文・会話・作ったアプリを入れない（Public＝誰でも読める）。入れるのは4つの枠と、赤い枠の「状態の番号・画面・段」だけ
+const ISSUE_URL = "https://github.com/tkhs5151-ui/shichou-koubou/issues/new";
+function consultUrl(ctx) {
+  const lines = [
+    "<!-- このページは誰でも読めます。生徒・教室のこと、合言葉は書かないでください -->",
+    "## 1. 何をしたいか（困っていること）", "", "",
+    "## 2. どれくらいの頻度か（毎日・毎週・毎月など）", "", "",
+    "## 3. いまはどうやっていて、どれくらい時間がかかるか（種類と役だけで）", "", "",
+    "## 4. 「できた」はどういう状態か", "", "",
+  ];
+  let title = "工房からの相談";
+  if (ctx && ctx.status) {
+    // 赤い枠の文は、API から来たかっこの中（細かいメッセージ）を外して入れる
+    const shortTitle = String(ctx.title || "").replace(/（[^）]*）/g, "").slice(0, 80);
+    lines.push("---", "工房の赤い枠から：", "- 画面：" + ctx.where, "- 状態：" + ctx.status, "- 出た文：" + shortTitle);
+    title = "工房からの相談（" + ctx.status + "）";
+  }
+  return ISSUE_URL + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(lines.join("\n"));
+}
+function openConsult(ctx) {
+  $("consultLink").href = consultUrl(ctx);
+  $("consultFrom").hidden = !(ctx && ctx.status);
+  $("consultFrom").textContent = ctx && ctx.status ? "赤い枠の「状態」（" + ctx.status + "・" + ctx.where + "）だけを本文の最後に入れます。頼んだ文や会話は入れません。" : "";
+  $("consultDialog").showModal();
+}
+function addConsultButton(el, next, ctx) {
+  if (!/高橋さんに相談/.test(next || "")) return;
+  const b = document.createElement("button");
+  b.className = "consult-btn"; b.textContent = "高橋さんに相談";
+  b.onclick = () => openConsult(ctx);
+  el.appendChild(b);
+}
 
 // ---- エラーを日本語に ----
 // again＝やり直すボタンの名前（アプリを作る画面は「頼む」・直接投げる画面は「投げる」）
@@ -641,7 +698,7 @@ async function send() {
     try { errBody = await res.json(); } catch {}
     reply.remove(); messages.pop();
     const [t, n] = explainHttpError(res.status, errBody);
-    addError(t, n);
+    addError(t, n, String(res.status));
     $("prompt").value = text;
     setBusy(false);
     return;
@@ -711,7 +768,7 @@ async function send() {
   }
   if (stopReason === "refusal") {
     reply.remove(); messages.pop();
-    addError("Claude がこの頼みを断りました。", REFUSAL_NEXT + "この回の料金：" + yen(c.usd));
+    addError("Claude がこの頼みを断りました。", REFUSAL_NEXT + "この回の料金：" + yen(c.usd), "refusal");
     setBusy(false);
     return;
   }
@@ -1165,7 +1222,7 @@ async function callApi(system, user, model = dModel(), opts = {}) {
       const error = /not enabled/i.test(msg)
         ? ["この組織では、ウェブの道具（検索・ページの読み込み）が切られています。", "高橋さんに相談（Console の設定で入れられます）。"]
         : explainHttpError(res.status, json, "「投げる」");
-      return { ok: false, body: firstBody, json: jsons.concat(json ? [json] : []), ms: performance.now() - t0, error };
+      return { ok: false, body: firstBody, json: jsons.concat(json ? [json] : []), ms: performance.now() - t0, error, status: String(res.status) };
     }
     jsons.push(json);
     const u = json.usage || {};
@@ -1197,12 +1254,14 @@ function newCard(parent, title, rule) {
 }
 function fillCard(card, r, openJson) {
   const { el, t } = card;
+  const where = "API に直接投げる画面・" + STAGES.find(x => x.id === dStage).title;
   if (!r.ok) {
     el.classList.add("err");
     t.textContent = r.error[0] + "\n次に：" + r.error[1];
+    addConsultButton(el, r.error[1], { where, status: r.status || "", title: r.error[0] });
   } else {
     let s = r.text || "（文字の返事がありません）";
-    if (r.stop === "refusal") { s = "Claude がこの頼みを断りました。\n次に：" + REFUSAL_NEXT; el.classList.add("err"); }
+    if (r.stop === "refusal") { s = "Claude がこの頼みを断りました。\n次に：" + REFUSAL_NEXT; el.classList.add("err"); addConsultButton(el, REFUSAL_NEXT, { where, status: "refusal", title: "Claude がこの頼みを断りました。" }); }
     else if (r.stop === "max_tokens") s += "\n\n⚠️ 返事が長すぎて途中で切れました。";
     t.textContent = s;
     if (r.stop !== "refusal" && r.text) addFiles(el, r.text);
@@ -1599,6 +1658,9 @@ $("btnMode").onclick = () => setMode($("direct").hidden);
 loadRules();
 setStage(1);
 
+$("btnConsult").onclick = () => openConsult(null);
+$("btnConsultClose").onclick = () => $("consultDialog").close();
+$("consultLink").addEventListener("click", () => setTimeout(() => $("consultDialog").close(), 0));
 $("btnSpent").onclick = openSpent;
 $("btnSpentClose").onclick = () => $("spentDialog").close();
 updateSpent();
